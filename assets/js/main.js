@@ -186,6 +186,25 @@
     });
   });
 
+  /* ---------- Demo reel a pantalla completa (botón del monitor) ---------- */
+  var player = document.getElementById('player');
+  if (player && typeof player.showModal === 'function') {
+    var pv = player.querySelector('video');
+    document.querySelectorAll('[data-reel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        clips.forEach(function (otro) { var ov = otro.querySelector('video'); if (ov && !ov.paused) ov.pause(); });
+        pv.src = b.getAttribute('data-reel');
+        player.showModal();
+        var p = pv.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+        track('ViewContent', { content_name: 'video-demo-reel-portada' });
+      });
+    });
+    player.querySelector('.player__close').addEventListener('click', function () { player.close(); });
+    player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
+    player.addEventListener('close', function () { pv.pause(); pv.removeAttribute('src'); pv.load(); });
+  }
+
   /* ---------- Cotizador: arma el mensaje y abre WhatsApp ---------- */
   var form = document.getElementById('qf');
   if (form) {

@@ -28,7 +28,7 @@
   <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero/hero-720.webp" imagesrcset="assets/img/hero/hero-720.webp 720w, assets/img/hero/hero-1080.webp 1080w" imagesizes="(min-width: 1040px) 40vw, 100vw">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/main.css?v=2026121201">
+  <link rel="stylesheet" href="assets/css/main.css?v=2026121202">
 
   <script type="application/ld+json">
   {
@@ -106,6 +106,7 @@
               <span class="hud__corner hud__corner--tl"></span><span class="hud__corner hud__corner--tr"></span>
               <span class="hud__corner hud__corner--bl"></span><span class="hud__corner hud__corner--br"></span>
             </div>
+            <button class="monitor__play" type="button" data-reel="assets/video/demo-reel.mp4" aria-label="Ver el demo reel de 15 segundos con sonido"><span class="clip__icon" aria-hidden="true"></span><span class="monitor__play-label">Ver reel · 15 s</span></button>
           </div>
         </figure>
       </div>
@@ -205,50 +206,68 @@
       <div class="wrap">
         <h2 class="h2" id="video-title">Video reciente</h2>
         <p class="lead videos__lead">Reels, spots y videos de marca grabados en 4K y corregidos en color. Toca uno para verlo con sonido.</p>
+        <div class="reel-feature">
+          <figure class="clip clip--feature">
+            <div class="clip__frame">
+              <video src="assets/video/demo-reel.mp4" poster="assets/video/demo-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="demo-reel"></video>
+              <button class="clip__play" type="button" aria-label="Reproducir: Demo reel"><span class="clip__icon" aria-hidden="true"></span></button>
+            </div>
+          </figure>
+          <div class="reel-feature__body">
+            <h3 class="reel-feature__title">Demo reel</h3>
+            <p class="reel-feature__text">Lo mejor de nuestro trabajo en 15 segundos: restaurantes, producto, eventos y marcas.</p>
+            <dl class="credits">
+              <div><dt>Producción</dt><dd>Crux &amp; Beta Film</dd></div>
+              <div><dt>Cámara y color</dt><dd>4K en perfil LOG, color en DaVinci Resolve</dd></div>
+              <div><dt>Formato</dt><dd>Vertical 9:16 · 0:15</dd></div>
+            </dl>
+            <a class="btn btn--rec" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20vi%20su%20demo%20reel%20y%20quiero%20cotizar%20un%20video%20para%20mi%20negocio." data-wa="Hola Crux &amp; Beta Film, vi su demo reel y quiero cotizar un video para mi negocio." data-track="reel-destacado"><svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>Quiero un video así</a>
+          </div>
+        </div>
         <div class="reels" tabindex="0" aria-label="Videos verticales; desliza para ver más">
-            <figure class="clip">
-              <div class="clip__frame">
-                <video src="assets/video/demo-reel.mp4" poster="assets/video/demo-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="demo-reel"></video>
-                <button class="clip__play" type="button" aria-label="Reproducir: Demo reel"><span class="clip__icon" aria-hidden="true"></span></button>
-              </div>
-              <figcaption><strong>Demo reel</strong><span>Lo mejor de nuestro trabajo en 15 segundos</span></figcaption>
-            </figure>
             <figure class="clip">
               <div class="clip__frame">
                 <video src="assets/video/restaurante-reel.mp4" poster="assets/video/restaurante-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="restaurante-reel"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Reel para restaurante"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
-              <figcaption><strong>Reel para restaurante</strong><span>Talento, comida y antojo para redes</span></figcaption>
+              <figcaption><strong>Reel para restaurante</strong><span>Talento, comida y antojo para redes</span><span class="clip__meta">Vertical · 0:23</span></figcaption>
             </figure>
             <figure class="clip">
               <div class="clip__frame">
                 <video src="assets/video/quesos-spot.mp4" poster="assets/video/quesos-spot.webp" width="720" height="1280" preload="none" playsinline controls data-clip="quesos-spot"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Spot de producto"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
-              <figcaption><strong>Spot de producto</strong><span>Marca de quesos con luz de estudio y gráficos</span></figcaption>
+              <figcaption><strong>Spot de producto</strong><span>Marca de quesos con luz de estudio y gráficos</span><span class="clip__meta">Vertical · 0:18</span></figcaption>
             </figure>
             <figure class="clip">
               <div class="clip__frame">
                 <video src="assets/video/saison.mp4" poster="assets/video/saison.webp" width="720" height="1280" preload="none" playsinline controls data-clip="saison"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Saison Collection"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
-              <figcaption><strong>Saison Collection</strong><span>Video de marca para tienda de decoración</span></figcaption>
+              <figcaption><strong>Saison Collection</strong><span>Video de marca para tienda de decoración</span><span class="clip__meta">Vertical · 0:17</span></figcaption>
             </figure>
+            <div class="clip clip--cta">
+              <div class="clip__frame">
+                <p class="clip-cta__title">Tu negocio puede ser el siguiente</p>
+                <p class="clip-cta__text">Grabamos reels como estos en tu local, con cámara de cine y luz de estudio.</p>
+                <a class="btn btn--rec btn--small" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20quiero%20reels%20como%20los%20de%20su%20p%C3%A1gina%20para%20mi%20negocio." data-wa="Hola Crux &amp; Beta Film, quiero reels como los de su página para mi negocio." data-track="reels-tarjeta"><svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>Cotizar mis reels</a>
+              </div>
+            </div>
         </div>
         <div class="wides">
             <figure class="clip clip--wide">
               <div class="clip__frame">
                 <video src="assets/video/frontenis-alpino.mp4" poster="assets/video/frontenis-alpino.webp" width="1280" height="720" preload="none" playsinline controls data-clip="frontenis-alpino"></video>
-                <button class="clip__play" type="button" aria-label="Reproducir: Frontenis 2026 en Alpino Chipinque"><span class="clip__icon" aria-hidden="true"></span></button>
+                <button class="clip__play" type="button" aria-label="Reproducir: Alpino Chipinque, Frontenis 2026"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
-              <figcaption><strong>Frontenis 2026 en Alpino Chipinque</strong><span>Cobertura de torneo grabada en 4K a 60 cuadros</span></figcaption>
+              <figcaption><strong>Alpino Chipinque · Frontenis 2026</strong><span>Cobertura de torneo grabada en 4K a 60 cuadros</span><span class="clip__meta">Horizontal · 0:29</span></figcaption>
             </figure>
             <figure class="clip clip--wide">
               <div class="clip__frame">
                 <video src="assets/video/pasteleria-geronimo.mp4" poster="assets/video/pasteleria-geronimo.webp" width="1280" height="720" preload="none" playsinline controls data-clip="pasteleria-geronimo"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: La Pastelería de Gerónimo"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
-              <figcaption><strong>La Pastelería de Gerónimo</strong><span>Video de marca con el fundador</span></figcaption>
+              <figcaption><strong>La Pastelería de Gerónimo</strong><span>Video de marca con el fundador</span><span class="clip__meta">Horizontal · 0:30</span></figcaption>
             </figure>
         </div>
       </div>
@@ -578,11 +597,15 @@
     <button class="lightbox__btn lightbox__prev" type="button" aria-label="Foto anterior">‹</button>
     <button class="lightbox__btn lightbox__next" type="button" aria-label="Foto siguiente">›</button>
   </dialog>
+  <dialog class="player" id="player" aria-label="Demo reel de Crux &amp; Beta Film">
+    <video class="player__video" playsinline controls preload="none" poster="assets/video/demo-reel.webp"></video>
+    <button class="lightbox__btn player__close" type="button" aria-label="Cerrar video">×</button>
+  </dialog>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
   </svg>
 
-  <script src="assets/js/main.js?v=2026121201" defer></script>
+  <script src="assets/js/main.js?v=2026121202" defer></script>
 </body>
 </html>

@@ -28,6 +28,10 @@ img/producto/           Fotos originales (la página ya no las carga)
 
 **WhatsApp.** El número está en `assets/js/main.js` (`whatsapp`) y en los `href` de `index.html`. Cada botón lleva su mensaje en `data-wa`.
 
+**Reel principal.** El botón del monitor (`data-reel`) y el reel destacado de la sección de video usan `assets/video/demo-reel.mp4`. Si cambias el reel, actualiza la duración en el botón (“Ver reel · 15 s”) y en la ficha de créditos (Formato).
+
+**Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar.
+
 **Portafolio.** Exporta la foto en WebP a 640 px y 1600 px de ancho y guárdala en `assets/img/trabajo/` con un nombre sin espacios. Copia una línea `<li class="work__item">` en `index.html` y cambia rutas y descripción. `data-cat` acepta `gastronomia` o `producto`.
 
 ## Rendimiento
