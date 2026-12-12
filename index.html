@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crux &amp; Beta Film | Productora audiovisual en Monterrey: reels, spots y fotografía</title>
-  <meta name="description" content="Productora audiovisual en Monterrey. Reels, spots comerciales y fotografía de producto con calidad de cine: cámara full frame, perfil LOG y luz de estudio. Paquetes desde $9,900 MXN. Facturamos.">
+  <meta name="description" content="Productora audiovisual en Monterrey. Reels, spots comerciales y fotografía de producto con calidad de cine: cámara full frame, perfil LOG y luz de estudio. Planes mensuales desde $7,500 MXN y cotizaciones a la medida. Facturamos.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://cruxbetafilm.github.io/CruxBetaFilm/">
 
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="Crux &amp; Beta Film">
   <meta property="og:title" content="Crux &amp; Beta Film | Video y foto con calidad de cine para tu negocio">
-  <meta property="og:description" content="Reels, spots comerciales y fotografía en Monterrey. Paquetes desde $9,900 MXN + IVA. Cotiza por WhatsApp.">
+  <meta property="og:description" content="Reels, spots comerciales y fotografía en Monterrey. Planes desde $7,500 MXN + IVA al mes o cotización a la medida. Cotiza por WhatsApp.">
   <meta property="og:url" content="https://cruxbetafilm.github.io/CruxBetaFilm/">
   <meta property="og:image" content="https://cruxbetafilm.github.io/CruxBetaFilm/assets/brand/og-imagen.jpg">
   <meta property="og:image:width" content="1200">
@@ -44,9 +44,10 @@
     "areaServed": [{ "@type": "City", "name": "Monterrey" }, { "@type": "AdministrativeArea", "name": "Área metropolitana de Monterrey" }],
     "sameAs": ["https://www.instagram.com/crux.betafilm/"],
     "makesOffer": [
-      { "@type": "Offer", "name": "Paquete Esencial", "price": "9900", "priceCurrency": "MXN" },
-      { "@type": "Offer", "name": "Paquete Signature", "price": "17900", "priceCurrency": "MXN" },
-      { "@type": "Offer", "name": "Paquete Cinema", "price": "29900", "priceCurrency": "MXN" }
+      { "@type": "Offer", "name": "Sesión de arranque", "price": "3900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Plan Presencia (mensual)", "price": "7500", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Plan Impacto (mensual)", "price": "10900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Plan Ecosistema (mensual)", "price": "15900", "priceCurrency": "MXN" }
     ]
   }
   </script>
@@ -300,91 +301,114 @@
         <div class="plans__head">
           <div>
             <h2 class="h2" id="plans-title">Paquetes y precios</h2>
-            <p class="lead">Precios claros en pesos mexicanos, más IVA. Elige un proyecto único o un plan mensual con 15% de descuento.</p>
+            <p class="lead">Precios de referencia para que tengas una idea clara de la inversión. Cada proyecto lo cotizamos a tu medida: piezas, fechas, formatos y presupuesto.</p>
           </div>
-          <div class="toggle" role="group" aria-label="Tipo de contratación">
-            <button type="button" class="toggle__btn" aria-pressed="true" data-mode="unico">Proyecto único</button>
-            <button type="button" class="toggle__btn" aria-pressed="false" data-mode="mensual">Plan mensual <span class="toggle__save">−15%</span></button>
+          <div class="toggle" role="group" aria-label="Duración del plan">
+            <button type="button" class="toggle__btn" aria-pressed="true" data-mode="m1">1 mes</button>
+            <button type="button" class="toggle__btn" aria-pressed="false" data-mode="m3">3 meses <span class="toggle__save">−10%</span></button>
+            <button type="button" class="toggle__btn" aria-pressed="false" data-mode="m6">6 meses <span class="toggle__save">−15%</span></button>
           </div>
         </div>
+
+        <p class="plans__note" data-show-mode="m3 m6" hidden>Con plan de 3 o 6 meses tienes el descuento cada mes y prioridad en agenda. El pago es mensual y por adelantado.</p>
 
         <p class="promo" data-promo-hasta="2027-01-31" hidden>
           <span class="promo__mark" aria-hidden="true"></span>
-          <span><strong>Bono de lanzamiento:</strong> reserva tu producción antes del <span data-promo-fecha>31 de enero</span> y te regalamos 1 reel extra (valor $2,900).</span>
+          <span><strong>Bono de lanzamiento:</strong> contrata cualquier plan antes del <span data-promo-fecha>31 de enero</span> y te regalamos 1 reel extra (valor $2,900).</span>
         </p>
 
         <div class="plans__grid">
-          <article class="plan" aria-labelledby="plan-esencial">
-            <h3 class="plan__name" id="plan-esencial">Esencial</h3>
-            <p class="plan__for">Para empezar a verte profesional en redes.</p>
-            <p class="plan__price"><span class="plan__amount" data-unico="9,900" data-mensual="8,400">$9,900</span> <span class="plan__unit" data-unico="MXN + IVA" data-mensual="MXN + IVA al mes">MXN + IVA</span></p>
+          <article class="plan" aria-labelledby="plan-presencia">
+            <h3 class="plan__name" id="plan-presencia">Presencia</h3>
+            <p class="plan__for">Para negocios que quieren arrancar con calidad profesional.</p>
+            <p class="plan__price"><span class="plan__amount" data-m1="7,500" data-m3="6,750" data-m6="6,375">$7,500</span> <span class="plan__unit">MXN + IVA al mes</span></p>
+            <p class="plan__save" data-m1="" data-m3="Ahorras $750 al mes" data-m6="Ahorras $1,125 al mes" aria-live="polite"></p>
             <ul class="plan__list">
-              <li>Producción de hasta 4 horas en tu negocio</li>
-              <li>20 fotografías editadas</li>
-              <li>3 reels verticales de 15 a 30 segundos</li>
-              <li>Corrección de color profesional</li>
-              <li>Formatos para Instagram, Facebook, TikTok y Google</li>
-              <li>Entrega en 7 días hábiles</li>
-            </ul>
-            <a class="btn btn--line plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20paquete%20Esencial." data-wa="Hola Crux & Beta Film, me interesa el paquete Esencial ({modo})." data-track="plan-esencial">Quiero el Esencial</a>
-          </article>
-
-          <article class="plan plan--featured" aria-labelledby="plan-signature">
-            <p class="plan__badge"><span aria-hidden="true"></span>Más elegido</p>
-            <h3 class="plan__name" id="plan-signature">Signature</h3>
-            <p class="plan__for">Contenido completo para un mes de redes y anuncios.</p>
-            <p class="plan__price"><span class="plan__amount" data-unico="17,900" data-mensual="15,200">$17,900</span> <span class="plan__unit" data-unico="MXN + IVA" data-mensual="MXN + IVA al mes">MXN + IVA</span></p>
-            <ul class="plan__list">
-              <li>Producción de día completo, hasta 8 horas</li>
-              <li>Guion y lista de tomas antes de grabar</li>
-              <li>30 fotografías editadas</li>
-              <li>6 reels verticales de 15 a 30 segundos</li>
-              <li>1 video de marca de 60 a 90 segundos, horizontal y vertical</li>
-              <li>Audio profesional para entrevistas o testimonios</li>
+              <li>4 reels verticales editados</li>
+              <li>15 fotografías editadas</li>
+              <li>Grabación en tu negocio con cámara de cine y luz de estudio</li>
+              <li>Lista de tomas acordada antes de grabar</li>
+              <li>Corrección de color y formatos para cada red</li>
               <li>Entrega en 7 a 10 días hábiles</li>
             </ul>
-            <a class="btn btn--rec plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20paquete%20Signature." data-wa="Hola Crux & Beta Film, me interesa el paquete Signature ({modo})." data-track="plan-signature">Quiero el Signature</a>
+            <a class="btn btn--line plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20plan%20Presencia." data-wa="Hola Crux & Beta Film, me interesa el plan Presencia ({modo})." data-track="plan-presencia">Quiero Presencia</a>
           </article>
 
-          <article class="plan" aria-labelledby="plan-cinema">
-            <h3 class="plan__name" id="plan-cinema">Cinema</h3>
-            <p class="plan__for">Campaña completa con spot comercial para anunciarte.</p>
-            <p class="plan__price"><span class="plan__amount" data-unico="29,900" data-mensual="25,400">$29,900</span> <span class="plan__unit" data-unico="MXN + IVA" data-mensual="MXN + IVA al mes">MXN + IVA</span></p>
+          <article class="plan plan--featured" aria-labelledby="plan-impacto">
+            <p class="plan__badge"><span aria-hidden="true"></span>Más elegido</p>
+            <h3 class="plan__name" id="plan-impacto">Impacto</h3>
+            <p class="plan__for">Para marcas que necesitan presencia constante y con variedad.</p>
+            <p class="plan__price"><span class="plan__amount" data-m1="10,900" data-m3="9,810" data-m6="9,265">$10,900</span> <span class="plan__unit">MXN + IVA al mes</span></p>
+            <p class="plan__save" data-m1="" data-m3="Ahorras $1,090 al mes" data-m6="Ahorras $1,635 al mes" aria-live="polite"></p>
             <ul class="plan__list">
-              <li>Hasta 2 días de producción</li>
-              <li>1 spot comercial de 30 a 60 segundos con dirección creativa</li>
-              <li>3 versiones cortas del spot para anuncios: 6, 15 y 30 segundos</li>
-              <li>50 fotografías editadas</li>
-              <li>10 reels verticales</li>
-              <li>1 video de marca de 60 a 90 segundos</li>
-              <li>Entrega en 10 a 15 días hábiles</li>
+              <li>6 reels verticales editados</li>
+              <li>30 fotografías editadas</li>
+              <li>Grabación en tu negocio con cámara de cine y luz de estudio</li>
+              <li>Lista de tomas acordada antes de grabar</li>
+              <li>Producto, ambiente y personas en el mismo mes</li>
+              <li>Corrección de color y formatos para cada red</li>
+              <li>Entrega en 7 a 10 días hábiles</li>
             </ul>
-            <a class="btn btn--line plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20paquete%20Cinema." data-wa="Hola Crux & Beta Film, me interesa el paquete Cinema ({modo})." data-track="plan-cinema">Quiero el Cinema</a>
+            <a class="btn btn--rec plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20plan%20Impacto." data-wa="Hola Crux & Beta Film, me interesa el plan Impacto ({modo})." data-track="plan-impacto">Quiero Impacto</a>
+          </article>
+
+          <article class="plan" aria-labelledby="plan-ecosistema">
+            <h3 class="plan__name" id="plan-ecosistema">Ecosistema</h3>
+            <p class="plan__for">Cobertura completa para marcas consolidadas.</p>
+            <p class="plan__price"><span class="plan__amount" data-m1="15,900" data-m3="14,310" data-m6="13,515">$15,900</span> <span class="plan__unit">MXN + IVA al mes</span></p>
+            <p class="plan__save" data-m1="" data-m3="Ahorras $1,590 al mes" data-m6="Ahorras $2,385 al mes" aria-live="polite"></p>
+            <ul class="plan__list">
+              <li>9 reels verticales editados</li>
+              <li>50 fotografías editadas</li>
+              <li>Grabación en tu negocio con cámara de cine y luz de estudio</li>
+              <li>Lista de tomas acordada antes de grabar</li>
+              <li>Producto, equipo, espacios y procesos</li>
+              <li>Corrección de color y formatos para cada red</li>
+              <li>Entrega en 7 a 10 días hábiles</li>
+            </ul>
+            <a class="btn btn--line plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20plan%20Ecosistema." data-wa="Hola Crux & Beta Film, me interesa el plan Ecosistema ({modo})." data-track="plan-ecosistema">Quiero Ecosistema</a>
           </article>
         </div>
 
-        <p class="plans__mensual-note" data-show-mode="mensual" hidden>Plan mensual: recibes el mismo paquete cada mes con 15% de descuento. Mínimo 3 meses; el pago es mensual por adelantado.</p>
-
-        <div class="plans__foot">
+        <div class="extras">
+          <div class="starter">
+            <h3 class="starter__title">¿Primera vez con nosotros?</h3>
+            <p class="starter__price"><span class="starter__amount">$3,900</span> <span class="plan__unit">MXN + IVA, una sola vez</span></p>
+            <p class="starter__text"><strong>Sesión de arranque:</strong> 1 reel y 10 fotografías editadas para que veas la diferencia en tu propio negocio antes de elegir un plan.</p>
+            <a class="btn btn--line" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20quiero%20agendar%20una%20sesi%C3%B3n%20de%20arranque." data-wa="Hola Crux & Beta Film, quiero agendar una sesión de arranque." data-track="arranque">Quiero la sesión de arranque</a>
+          </div>
           <div class="single">
-            <h3 class="single__title">¿Solo necesitas una pieza?</h3>
+            <h3 class="single__title">Producción por proyecto</h3>
             <table class="single__table">
-              <caption class="sr-only">Precios de piezas sueltas, en pesos más IVA</caption>
+              <caption class="sr-only">Precios de referencia por proyecto, en pesos más IVA</caption>
               <tbody>
-                <tr><th scope="row">Reel vertical con edición y color</th><td>$2,900</td></tr>
-                <tr><th scope="row">Sesión de fotografía, hasta 15 fotos editadas</th><td>$5,900</td></tr>
-                <tr><th scope="row">Video de marca de 60 a 90 segundos</th><td>$11,900</td></tr>
                 <tr><th scope="row">Spot comercial con guion, de 30 a 60 segundos</th><td>desde $19,900</td></tr>
+                <tr><th scope="row">Video de marca o corporativo</th><td>desde $11,900</td></tr>
+                <tr><th scope="row">Sesión de fotografía de producto o menú, hasta 15 fotos</th><td>desde $5,900</td></tr>
+                <tr><th scope="row">Reel individual con edición y color</th><td>desde $2,900</td></tr>
+                <tr><th scope="row">Cobertura de eventos y animación 3D</th><td>a la medida</td></tr>
               </tbody>
             </table>
           </div>
-          <ul class="terms">
-            <li><strong>Apartas tu fecha con el 50% de anticipo.</strong> El resto se paga al entregar.</li>
-            <li><strong>Facturamos.</strong> Emitimos CFDI; los precios son en pesos más IVA.</li>
-            <li><strong>Cupo limitado.</strong> Tomamos un máximo de 6 producciones al mes para cuidar cada entrega.</li>
-            <li><strong>Cobertura.</strong> Monterrey y área metropolitana; otros estados con viáticos.</li>
-          </ul>
         </div>
+
+        <div class="custom">
+          <div>
+            <h3 class="custom__title">¿Necesitas algo distinto? Lo armamos a tu medida.</h3>
+            <p class="custom__text">Los paquetes son una referencia. Nos adaptamos a tu presupuesto, al número de piezas, a tus fechas y a los formatos que necesites. Cuéntanos tu idea y te enviamos una propuesta personalizada.</p>
+          </div>
+          <a class="btn btn--rec" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20quiero%20una%20cotizaci%C3%B3n%20personalizada%20para%20mi%20proyecto." data-wa="Hola Crux & Beta Film, quiero una cotización personalizada para mi proyecto." data-track="cotizacion-medida">
+            <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+            Pedir cotización personalizada
+          </a>
+        </div>
+
+        <ul class="terms">
+          <li><strong>Apartas tu fecha con el 50% de anticipo.</strong> En planes mensuales, el pago es mes a mes.</li>
+          <li><strong>Facturamos.</strong> Emitimos CFDI; los precios son en pesos más IVA.</li>
+          <li><strong>Cupo limitado.</strong> Tomamos un máximo de 6 producciones al mes para cuidar cada entrega.</li>
+          <li><strong>Cobertura.</strong> Monterrey y área metropolitana; otros estados con viáticos.</li>
+        </ul>
       </div>
     </section>
 
@@ -447,7 +471,7 @@
           </details>
           <details>
             <summary>¿En cuánto tiempo entregan?</summary>
-            <p>Las fotos, en 7 días hábiles. Los videos, de 7 a 10 días hábiles. El paquete Cinema, con spot comercial, de 10 a 15 días hábiles.</p>
+            <p>Las fotos, en 7 días hábiles. Los reels y videos, de 7 a 10 días hábiles. En proyectos como un spot o un video de marca, la fecha de entrega se acuerda según el alcance.</p>
           </details>
           <details>
             <summary>¿Facturan?</summary>
@@ -455,15 +479,19 @@
           </details>
           <details>
             <summary>¿Cómo aparto mi fecha?</summary>
-            <p>Con el 50% de anticipo. El resto se paga al entregar tu material. En el plan mensual el pago es mes a mes, por adelantado.</p>
+            <p>Con el 50% de anticipo. El resto se paga al entregar tu material. En los planes mensuales el pago es mes a mes, por adelantado.</p>
           </details>
           <details>
             <summary>¿Puedo usar el material en anuncios?</summary>
             <p>Sí. El material es para tu marca: redes sociales, sitio web, anuncios pagados e impresos.</p>
           </details>
           <details>
-            <summary>¿Qué es el plan mensual?</summary>
-            <p>Es el mismo paquete cada mes, con 15% de descuento y un mínimo de 3 meses. Sirve para mantener tus redes con contenido nuevo sin tener que cotizar cada vez.</p>
+            <summary>¿Tengo que contratar varios meses?</summary>
+            <p>No. Puedes contratar un solo mes. Si te comprometes 3 o 6 meses, tienes 10% o 15% de descuento cada mes y prioridad en agenda.</p>
+          </details>
+          <details>
+            <summary>¿Puedo pedir algo distinto a los paquetes?</summary>
+            <p>Sí. Los paquetes son una referencia. Cotizamos según lo que necesites: número de piezas, fechas, formatos o un proyecto especial como un spot, la cobertura de un evento o una animación 3D.</p>
           </details>
           <details>
             <summary>¿Trabajan fuera de Monterrey?</summary>

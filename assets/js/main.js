@@ -24,11 +24,11 @@
   }
 
   /* ---------- Enlaces de WhatsApp ---------- */
-  var modo = 'unico';
+  var modo = 'm1';
   function waUrl(texto) {
     return 'https://wa.me/' + CONFIG.whatsapp + (texto ? '?text=' + encodeURIComponent(texto) : '');
   }
-  function textoModo() { return modo === 'mensual' ? 'plan mensual' : 'proyecto único'; }
+  function textoModo() { return { m1: 'plan de 1 mes', m3: 'plan de 3 meses', m6: 'plan de 6 meses' }[modo] || 'plan de 1 mes'; }
   function actualizarWa() {
     document.querySelectorAll('[data-wa]').forEach(function (a) {
       a.href = waUrl(a.getAttribute('data-wa').replace('{modo}', textoModo()));
@@ -96,15 +96,15 @@
     set();
   });
 
-  /* ---------- Precios: proyecto único / plan mensual ---------- */
+  /* ---------- Precios: plan de 1, 3 o 6 meses ---------- */
   var toggles = document.querySelectorAll('.toggle__btn');
   toggles.forEach(function (b) {
     b.addEventListener('click', function () {
       modo = b.getAttribute('data-mode');
       toggles.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       document.querySelectorAll('.plan__amount').forEach(function (el) { el.textContent = '$' + el.getAttribute('data-' + modo); });
-      document.querySelectorAll('.plan__unit').forEach(function (el) { el.textContent = el.getAttribute('data-' + modo); });
-      document.querySelectorAll('[data-show-mode]').forEach(function (el) { el.hidden = el.getAttribute('data-show-mode') !== modo; });
+      document.querySelectorAll('.plan__save').forEach(function (el) { el.textContent = el.getAttribute('data-' + modo) || ''; });
+      document.querySelectorAll('[data-show-mode]').forEach(function (el) { el.hidden = el.getAttribute('data-show-mode').split(' ').indexOf(modo) === -1; });
       actualizarWa();
     });
   });

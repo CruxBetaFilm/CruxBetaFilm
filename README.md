@@ -18,7 +18,7 @@ img/producto/           Fotos originales (la página ya no las carga)
 
 ## Cambios frecuentes
 
-**Precios.** En `index.html`, cada paquete tiene su precio en `data-unico` (proyecto único) y `data-mensual` (plan mensual). Cambia los dos y el texto visible. Actualiza también los precios del bloque `application/ld+json` del encabezado.
+**Precios.** En `index.html`, cada plan mensual tiene su precio en `data-m1` (1 mes), `data-m3` (3 meses, −10%) y `data-m6` (6 meses, −15%), y el ahorro en el párrafo `plan__save`. Cambia esos valores y el texto visible. Los precios por proyecto, la sesión de arranque y el bloque de cotización a la medida están en la misma sección. Actualiza también los precios del bloque `application/ld+json` del encabezado.
 
 **Bono de lanzamiento.** Busca `data-promo-hasta="2027-01-31"`. El aviso se oculta solo al pasar esa fecha. Para otra promoción, cambia la fecha y el texto. Para quitarlo, borra ese párrafo.
 
