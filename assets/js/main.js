@@ -42,10 +42,15 @@
   });
 
   /* ---------- Encabezado ---------- */
+  // Sin escuchar el scroll: un marcador invisible avisa cuando la página deja de estar arriba
   var top = document.getElementById('top');
-  function onScroll() { top.classList.toggle('is-scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  if (top && 'IntersectionObserver' in window) {
+    var marca = document.createElement('div');
+    marca.setAttribute('aria-hidden', 'true');
+    marca.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none;visibility:hidden';
+    document.body.insertBefore(marca, document.body.firstChild);
+    new IntersectionObserver(function (en) { top.classList.toggle('is-scrolled', !en[0].isIntersecting); }).observe(marca);
+  }
 
   /* ---------- Monitor del hero: de LOG a color final ---------- */
   var monitor = document.querySelector('.monitor');
@@ -62,29 +67,13 @@
     else { heroImg.addEventListener('load', graduar, { once: true }); heroImg.addEventListener('error', function () { monitor.classList.add('is-graded'); }, { once: true }); }
   }
 
-  // Código de tiempo a 24 cuadros por segundo, solo mientras el monitor se ve
-  var tc = document.querySelector('[data-timecode]');
-  if (tc) {
-    if (reduceMotion) { tc.textContent = '00:00:12:08'; }
-    else {
-      var inicio = performance.now() - 12340, visible = true, ultimo = -1;
-      var dos = function (n) { return (n < 10 ? '0' : '') + n; };
-      var tick = function (t) {
-        if (visible) {
-          var cuadros = Math.floor((t - inicio) / (1000 / 24));
-          if (cuadros !== ultimo) {
-            ultimo = cuadros;
-            var f = cuadros % 24, s = Math.floor(cuadros / 24) % 60, m = Math.floor(cuadros / 1440) % 60, h = Math.floor(cuadros / 86400);
-            tc.textContent = dos(h) + ':' + dos(m) + ':' + dos(s) + ':' + dos(f);
-          }
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(monitor);
-      }
-    }
+  // El código de tiempo del monitor corre solo con CSS (ver .tc en main.css).
+  // Las animaciones que no están a la vista se pausan para no gastar recursos al hacer scroll.
+  if ('IntersectionObserver' in window) {
+    var pausa = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { e.target.classList.toggle('is-paused', !e.isIntersecting); });
+    });
+    document.querySelectorAll('.monitor, .qf__cupo').forEach(function (el) { pausa.observe(el); });
   }
 
   /* ---------- Comparador LOG / final ---------- */

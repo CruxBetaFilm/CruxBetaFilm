@@ -30,6 +30,15 @@ img/producto/           Fotos originales (la página ya no las carga)
 
 **Portafolio.** Exporta la foto en WebP a 640 px y 1600 px de ancho y guárdala en `assets/img/trabajo/` con un nombre sin espacios. Copia una línea `<li class="work__item">` en `index.html` y cambia rutas y descripción. `data-cat` acepta `gastronomia` o `producto`.
 
+## Rendimiento
+
+La página está pensada para verse fluida en pantallas de 120 Hz. Para no perderlo al editar:
+
+- Anima solo `transform` y `opacity`. La transición LOG a color del monitor y el comparador se mueven con `transform`; el código de tiempo del monitor es una tira de números en CSS, sin JavaScript.
+- No uses `backdrop-filter` (desenfoque) en el encabezado fijo: obliga a redibujar en cada cuadro del scroll.
+- Las animaciones del monitor y del punto rojo se pausan solas cuando no están a la vista (clase `is-paused`).
+- Si cambias `main.css` o `main.js`, sube el número `?v=` con el que los carga `index.html`, para que nadie vea la versión anterior guardada en caché.
+
 ## Marca
 
 - **Colores:** negro sala `#000000`, grafito `#141414`, gris LOG `#9A9A94`, blanco pantalla `#F2F2F2` y rojo REC `#E5251C`. El rojo se usa solo en botones y avisos de cupo.
