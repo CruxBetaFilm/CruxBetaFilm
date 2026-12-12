@@ -186,13 +186,69 @@
     });
   });
 
+  /* ---------- Avances: los videos se mueven solos, sin sonido ----------
+     En computadora se mueven al pasar el mouse; en celular, cuando la tarjeta está a la vista.
+     No se activan si la persona pidió menos movimiento o ahorro de datos. */
+  var menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    (navigator.connection && navigator.connection.saveData);
+  if (!menosMovimiento) {
+    var conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    // El <video> del avance se crea la primera vez que se necesita, para no cargar la página de más.
+    var crear = function (frame) {
+      var pv = frame.querySelector('.clip__preview');
+      if (pv) return pv;
+      pv = document.createElement('video');
+      pv.className = 'clip__preview';
+      pv.muted = true; pv.loop = true; pv.playsInline = true;
+      pv.setAttribute('muted', ''); pv.setAttribute('playsinline', ''); pv.setAttribute('disablepictureinpicture', '');
+      pv.setAttribute('aria-hidden', 'true'); pv.setAttribute('tabindex', '-1');
+      pv.addEventListener('playing', function () { frame.classList.add('is-live'); });
+      pv.src = frame.getAttribute('data-preview');
+      frame.insertBefore(pv, frame.querySelector('.clip__play'));
+      return pv;
+    };
+    var encender = function (frame) {
+      if (frame.closest('.clip').classList.contains('is-playing')) return;
+      var p = crear(frame).play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    };
+    var apagar = function (frame) {
+      frame.classList.remove('is-live');
+      var pv = frame.querySelector('.clip__preview');
+      if (pv && !pv.paused) pv.pause();
+    };
+    var vista = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) encender(e.target); else apagar(e.target); });
+    }, { threshold: 0.6 }) : null;
+    document.querySelectorAll('.clip__frame[data-preview]').forEach(function (frame) {
+      frame.querySelector('video').addEventListener('play', function () { apagar(frame); });
+      if (conMouse && !frame.hasAttribute('data-auto')) {
+        // Arranca solo si el mouse se queda sobre la tarjeta, no cuando pasa por encima al hacer scroll
+        var espera = null;
+        var armar = function () { clearTimeout(espera); espera = setTimeout(function () { encender(frame); }, 160); };
+        frame.addEventListener('mouseenter', armar);
+        frame.addEventListener('mousemove', function () { if (!frame.classList.contains('is-live')) armar(); });
+        frame.addEventListener('wheel', function () { clearTimeout(espera); }, { passive: true });
+        frame.addEventListener('mouseleave', function () { clearTimeout(espera); apagar(frame); });
+      } else if (vista) {
+        vista.observe(frame);
+      }
+    });
+  }
+
   /* ---------- Demo reel a pantalla completa (botón del monitor) ---------- */
   var player = document.getElementById('player');
   if (player && typeof player.showModal === 'function') {
-    var pv = player.querySelector('video');
+    var pv = null;
     document.querySelectorAll('[data-reel]').forEach(function (b) {
       b.addEventListener('click', function () {
         clips.forEach(function (otro) { var ov = otro.querySelector('video'); if (ov && !ov.paused) ov.pause(); });
+        if (!pv) {
+          pv = document.createElement('video');
+          pv.className = 'player__video';
+          pv.controls = true; pv.playsInline = true; pv.setAttribute('playsinline', '');
+          player.insertBefore(pv, player.firstChild);
+        }
         pv.src = b.getAttribute('data-reel');
         player.showModal();
         var p = pv.play();
@@ -202,11 +258,101 @@
     });
     player.querySelector('.player__close').addEventListener('click', function () { player.close(); });
     player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
-    player.addEventListener('close', function () { pv.pause(); pv.removeAttribute('src'); pv.load(); });
+    player.addEventListener('close', function () { if (pv) { pv.pause(); pv.removeAttribute('src'); pv.load(); } });
+  }
+
+  /* ---------- Calculadora: precio de referencia al instante ---------- */
+  var form = document.getElementById('qf');
+  var referencia = { texto: '', valor: 0 };
+  var dinero = function (n) { return '$' + n.toLocaleString('es-MX'); };
+  if (form) {
+    var cajaReels = document.getElementById('qf-reels');
+    var nReels = document.getElementById('qf-reels-n');
+    var reels = 1;
+    // Planes mensuales: [reels al mes, nombre, fotos, precio]. Mismos precios que la sección de paquetes.
+    var planes = [[4, 'Presencia', 15, 7500], [6, 'Impacto', 30, 10900], [9, 'Ecosistema', 50, 15900]];
+    var planPara = function (n) {
+      for (var i = 0; i < planes.length; i++) { if (n <= planes[i][0]) return planes[i]; }
+      return null;
+    };
+    var calcular = function () {
+      var elegidos = Array.prototype.slice.call(form.querySelectorAll('input[name="necesito"]:checked'));
+      var piezas = {};
+      elegidos.forEach(function (i) { piezas[i.getAttribute('data-pieza')] = parseInt(i.getAttribute('data-desde') || '0', 10); });
+      var conPlan = 'plan' in piezas;
+      cajaReels.hidden = !('reel' in piezas);
+      document.getElementById('qf-reels-label').textContent = conPlan ? '¿Cuántos reels al mes?' : '¿Cuántos reels?';
+      nReels.textContent = reels;
+      var total = 0, mensual = 0, plan = null, lineas = [], tip = '';
+      if (conPlan) {
+        plan = planPara('reel' in piezas ? reels : 4);
+        if (plan) {
+          mensual = plan[3];
+          lineas.push(['Plan ' + plan[1] + ': ' + plan[0] + ' reels y ' + plan[2] + ' fotos', dinero(mensual) + ' al mes']);
+        } else {
+          lineas.push(['Plan con ' + reels + ' reels al mes', 'a la medida']);
+          tip = 'Para más de 9 reels al mes armamos un plan a la medida.';
+        }
+      } else {
+        if ('reel' in piezas) {
+          total += piezas.reel * reels;
+          lineas.push([reels === 1 ? '1 reel' : reels + ' reels', dinero(piezas.reel * reels)]);
+          var sugerido = reels >= 3 ? planPara(reels) : null;
+          if (sugerido) tip = 'Si son ' + reels + ' reels al mes, te conviene el plan ' + sugerido[1] + ': ' + sugerido[0] + ' reels y ' + sugerido[2] + ' fotos por ' + dinero(sugerido[3]) + ' al mes.';
+        }
+        if ('foto' in piezas) { total += piezas.foto; lineas.push(['Sesión de fotografía (hasta 15 fotos)', dinero(piezas.foto)]); }
+      }
+      if ('marca' in piezas) { total += piezas.marca; lineas.push(['Video de marca o corporativo', dinero(piezas.marca)]); }
+      if ('spot' in piezas) { total += piezas.spot; lineas.push(['Spot comercial', dinero(piezas.spot)]); }
+      if ('evento' in piezas) lineas.push(['Cobertura de evento', 'a la medida']);
+      var unicos = ['reel', 'foto', 'marca', 'spot'].filter(function (k) { return k in piezas && !(conPlan && (k === 'reel' || k === 'foto')); }).length;
+      if (!tip && !conPlan && (('reel' in piezas && reels <= 2) || 'foto' in piezas) && !('spot' in piezas) && !('marca' in piezas)) {
+        tip = '¿Primera vez con nosotros? La sesión de arranque incluye 1 reel y 10 fotos por $3,900.';
+      }
+      if (!tip && unicos >= 2) tip = 'Si combinas piezas, armamos un paquete con mejor precio.';
+      var totalEl = document.getElementById('qf-total');
+      var planTxt = plan ? 'plan ' + plan[1] + ' (' + dinero(mensual) + ' al mes)' : '';
+      if (!elegidos.length) {
+        totalEl.textContent = 'Elige qué necesitas';
+        referencia = { texto: '', valor: 0 };
+      } else if (total && mensual) {
+        totalEl.innerHTML = 'desde ' + dinero(total) + ' <small>+ ' + dinero(mensual) + ' al mes, más IVA</small>';
+        referencia = { texto: 'desde ' + dinero(total) + ' más el ' + planTxt, valor: total + mensual };
+      } else if (total) {
+        totalEl.innerHTML = 'desde ' + dinero(total) + ' <small>MXN + IVA</small>';
+        referencia = { texto: 'desde ' + dinero(total) + ' MXN + IVA', valor: total };
+      } else if (mensual) {
+        totalEl.innerHTML = dinero(mensual) + ' <small>al mes + IVA</small>';
+        referencia = { texto: 'el ' + planTxt, valor: mensual };
+      } else {
+        totalEl.textContent = 'A la medida';
+        referencia = { texto: '', valor: 0 };
+      }
+      var ul = document.getElementById('qf-lines');
+      ul.innerHTML = '';
+      if (lineas.length > 1 || conPlan) {
+        lineas.forEach(function (l) {
+          var li = document.createElement('li');
+          var x = document.createElement('span'); x.textContent = l[0];
+          var y = document.createElement('b'); y.textContent = l[1];
+          li.appendChild(x); li.appendChild(y); ul.appendChild(li);
+        });
+      }
+      var tipEl = document.getElementById('qf-tip');
+      tipEl.hidden = !tip;
+      tipEl.textContent = tip;
+    };
+    form.addEventListener('change', calcular);
+    form.querySelectorAll('[data-qty]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        reels = Math.min(12, Math.max(1, reels + parseInt(b.getAttribute('data-qty'), 10)));
+        calcular();
+      });
+    });
+    calcular();
   }
 
   /* ---------- Cotizador: arma el mensaje y abre WhatsApp ---------- */
-  var form = document.getElementById('qf');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -221,18 +367,20 @@
         form.querySelector('input[name="necesito"]').focus();
         return;
       }
+      necesito = necesito.map(function (n) { return n === 'reels para redes' ? (reels === 1 ? '1 reel para redes' : reels + ' reels para redes') : n; });
       var lista = necesito.length > 1 ? necesito.slice(0, -1).join(', ') + ' y ' + necesito[necesito.length - 1] : necesito[0];
       var msg = 'Hola Crux & Beta Film' + (nombre ? ', soy ' + nombre : '') + '. ';
       if (negocio) msg += 'Mi negocio: ' + negocio + '. ';
       msg += 'Necesito ' + lista + '.';
       if (cuando) msg += ' Lo quiero para ' + cuando + '.';
+      if (referencia.texto) msg += ' En la calculadora de su página me salió ' + referencia.texto + '.';
       msg += ' ¿Me pueden cotizar?';
       var url = waUrl(msg);
       hint.textContent = 'Abriendo WhatsApp con tu mensaje. ¿No se abrió? ';
       var a = document.createElement('a');
       a.href = url; a.textContent = 'Toca aquí para enviarlo'; a.rel = 'noopener';
       hint.appendChild(a);
-      track('Lead', { content_name: 'cotizador', content_category: necesito.join(', ') });
+      track('Lead', { content_name: 'cotizador', content_category: necesito.join(', '), value: referencia.valor, currency: 'MXN' });
       window.location.href = url;
     });
   }

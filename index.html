@@ -28,7 +28,7 @@
   <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero/hero-720.webp" imagesrcset="assets/img/hero/hero-720.webp 720w, assets/img/hero/hero-1080.webp 1080w" imagesizes="(min-width: 1040px) 40vw, 100vw">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/main.css?v=2026121202">
+  <link rel="stylesheet" href="assets/css/main.css?v=2026121204">
 
   <script type="application/ld+json">
   {
@@ -208,7 +208,7 @@
         <p class="lead videos__lead">Reels, spots y videos de marca grabados en 4K y corregidos en color. Toca uno para verlo con sonido.</p>
         <div class="reel-feature">
           <figure class="clip clip--feature">
-            <div class="clip__frame">
+            <div class="clip__frame" data-preview="assets/video/previa/demo-reel.mp4" data-auto>
               <video src="assets/video/demo-reel.mp4" poster="assets/video/demo-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="demo-reel"></video>
               <button class="clip__play" type="button" aria-label="Reproducir: Demo reel"><span class="clip__icon" aria-hidden="true"></span></button>
             </div>
@@ -226,25 +226,25 @@
         </div>
         <div class="reels" tabindex="0" aria-label="Videos verticales; desliza para ver más">
             <figure class="clip">
-              <div class="clip__frame">
+              <div class="clip__frame" data-preview="assets/video/previa/restaurante-reel.mp4">
                 <video src="assets/video/restaurante-reel.mp4" poster="assets/video/restaurante-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="restaurante-reel"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Reel para restaurante"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
               <figcaption><strong>Reel para restaurante</strong><span>Talento, comida y antojo para redes</span><span class="clip__meta">Vertical · 0:23</span></figcaption>
             </figure>
             <figure class="clip">
-              <div class="clip__frame">
+              <div class="clip__frame" data-preview="assets/video/previa/quesos-spot.mp4">
                 <video src="assets/video/quesos-spot.mp4" poster="assets/video/quesos-spot.webp" width="720" height="1280" preload="none" playsinline controls data-clip="quesos-spot"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Spot de producto"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
               <figcaption><strong>Spot de producto</strong><span>Marca de quesos con luz de estudio y gráficos</span><span class="clip__meta">Vertical · 0:18</span></figcaption>
             </figure>
             <figure class="clip">
-              <div class="clip__frame">
+              <div class="clip__frame" data-preview="assets/video/previa/saison.mp4">
                 <video src="assets/video/saison.mp4" poster="assets/video/saison.webp" width="720" height="1280" preload="none" playsinline controls data-clip="saison"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Saison Collection"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
-              <figcaption><strong>Saison Collection</strong><span>Video de marca para tienda de decoración</span><span class="clip__meta">Vertical · 0:17</span></figcaption>
+              <figcaption><strong>Saison Collection</strong><span>Video de marca para tienda de decoración. Seguimos trabajando juntos.</span><span class="clip__meta">Vertical · 0:17</span></figcaption>
             </figure>
             <div class="clip clip--cta">
               <div class="clip__frame">
@@ -256,14 +256,14 @@
         </div>
         <div class="wides">
             <figure class="clip clip--wide">
-              <div class="clip__frame">
+              <div class="clip__frame" data-preview="assets/video/previa/frontenis-alpino.mp4">
                 <video src="assets/video/frontenis-alpino.mp4" poster="assets/video/frontenis-alpino.webp" width="1280" height="720" preload="none" playsinline controls data-clip="frontenis-alpino"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: Alpino Chipinque, Frontenis 2026"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
               <figcaption><strong>Alpino Chipinque · Frontenis 2026</strong><span>Cobertura de torneo grabada en 4K a 60 cuadros</span><span class="clip__meta">Horizontal · 0:29</span></figcaption>
             </figure>
             <figure class="clip clip--wide">
-              <div class="clip__frame">
+              <div class="clip__frame" data-preview="assets/video/previa/pasteleria-geronimo.mp4">
                 <video src="assets/video/pasteleria-geronimo.mp4" poster="assets/video/pasteleria-geronimo.webp" width="1280" height="720" preload="none" playsinline controls data-clip="pasteleria-geronimo"></video>
                 <button class="clip__play" type="button" aria-label="Reproducir: La Pastelería de Gerónimo"><span class="clip__icon" aria-hidden="true"></span></button>
               </div>
@@ -416,6 +416,7 @@
           <div>
             <h3 class="custom__title">¿Necesitas algo distinto? Lo armamos a tu medida.</h3>
             <p class="custom__text">Los paquetes son una referencia. Nos adaptamos a tu presupuesto, al número de piezas, a tus fechas y a los formatos que necesites. Cuéntanos tu idea y te enviamos una propuesta personalizada.</p>
+            <p class="custom__alt"><a href="#cotizar">O calcula una referencia en 1 minuto</a></p>
           </div>
           <a class="btn btn--rec" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20quiero%20una%20cotizaci%C3%B3n%20personalizada%20para%20mi%20proyecto." data-wa="Hola Crux & Beta Film, quiero una cotización personalizada para mi proyecto." data-track="cotizacion-medida">
             <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
@@ -529,8 +530,8 @@
     <section class="quote-form section" id="cotizar" aria-labelledby="qf-title">
       <div class="wrap qf__inner">
         <div class="qf__copy">
-          <h2 class="h2" id="qf-title">Cuéntanos de tu proyecto</h2>
-          <p class="lead">Elige lo que necesitas y te llevamos a WhatsApp con tu mensaje listo para enviar.</p>
+          <h2 class="h2" id="qf-title">Calcula tu inversión en 1 minuto</h2>
+          <p class="lead">Elige lo que necesitas y ve un precio de referencia al instante. Después te llevamos a WhatsApp con tu mensaje listo para enviar.</p>
           <p class="qf__cupo"><span class="rec-dot" aria-hidden="true"></span><span>Agenda de <span data-mes>este mes</span>: máximo 6 producciones.</span></p>
           <p class="qf__direct">O escríbenos directo al <a href="https://wa.me/528116371072" data-wa="Hola Crux & Beta Film, quiero cotizar un proyecto." data-track="directo">81 1637 1072</a>.</p>
         </div>
@@ -538,13 +539,29 @@
           <fieldset class="qf__group">
             <legend>¿Qué necesitas?</legend>
             <div class="qf__chips">
-              <label class="pick"><input type="checkbox" name="necesito" value="reels para redes"><span>Reels para redes</span></label>
-              <label class="pick"><input type="checkbox" name="necesito" value="un spot comercial"><span>Spot comercial</span></label>
-              <label class="pick"><input type="checkbox" name="necesito" value="fotografía de producto"><span>Fotografía</span></label>
-              <label class="pick"><input type="checkbox" name="necesito" value="video corporativo"><span>Video corporativo</span></label>
-              <label class="pick"><input type="checkbox" name="necesito" value="un plan mensual de contenido"><span>Plan mensual</span></label>
+              <label class="pick"><input type="checkbox" name="necesito" value="reels para redes" data-pieza="reel" data-desde="2900"><span>Reels para redes</span></label>
+                <label class="pick"><input type="checkbox" name="necesito" value="un spot comercial" data-pieza="spot" data-desde="19900"><span>Spot comercial</span></label>
+                <label class="pick"><input type="checkbox" name="necesito" value="fotografía de producto o menú" data-pieza="foto" data-desde="5900"><span>Fotografía</span></label>
+                <label class="pick"><input type="checkbox" name="necesito" value="un video de marca o corporativo" data-pieza="marca" data-desde="11900"><span>Video de marca</span></label>
+                <label class="pick"><input type="checkbox" name="necesito" value="un plan mensual de contenido" data-pieza="plan" data-desde="7500"><span>Plan mensual</span></label>
+                <label class="pick"><input type="checkbox" name="necesito" value="cobertura de un evento" data-pieza="evento"><span>Evento</span></label>
+              </div>
+              <div class="qty" id="qf-reels" hidden>
+                <span class="qty__label" id="qf-reels-label">¿Cuántos reels?</span>
+                <div class="qty__ctrl" role="group" aria-labelledby="qf-reels-label">
+                  <button class="qty__btn" type="button" data-qty="-1" aria-label="Un reel menos">−</button>
+                  <output class="qty__value" id="qf-reels-n" aria-live="polite">1</output>
+                  <button class="qty__btn" type="button" data-qty="1" aria-label="Un reel más">+</button>
+                </div>
             </div>
           </fieldset>
+          <div class="estimate" id="qf-estimate" aria-live="polite">
+              <p class="estimate__label">Tu referencia</p>
+              <p class="estimate__total" id="qf-total">Elige qué necesitas</p>
+              <ul class="estimate__lines" id="qf-lines"></ul>
+              <p class="estimate__tip" id="qf-tip" hidden></p>
+              <p class="estimate__note">Es un precio de referencia en MXN más IVA. El precio final depende de las piezas, locaciones y fechas; te lo confirmamos por WhatsApp.</p>
+            </div>
           <fieldset class="qf__group">
             <legend>¿Para cuándo?</legend>
             <div class="qf__chips">
@@ -553,7 +570,7 @@
               <label class="pick"><input type="radio" name="cuando" value="aún no tengo fecha, estoy cotizando"><span>Solo estoy cotizando</span></label>
             </div>
           </fieldset>
-          <div class="qf__fields">
+            <div class="qf__fields">
             <label class="field">
               <span>Tu nombre</span>
               <input type="text" name="nombre" autocomplete="name" placeholder="Ej. Mariana">
@@ -598,7 +615,6 @@
     <button class="lightbox__btn lightbox__next" type="button" aria-label="Foto siguiente">›</button>
   </dialog>
   <dialog class="player" id="player" aria-label="Demo reel de Crux &amp; Beta Film">
-    <video class="player__video" playsinline controls preload="none" poster="assets/video/demo-reel.webp"></video>
     <button class="lightbox__btn player__close" type="button" aria-label="Cerrar video">×</button>
   </dialog>
 
@@ -606,6 +622,6 @@
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
   </svg>
 
-  <script src="assets/js/main.js?v=2026121202" defer></script>
+  <script src="assets/js/main.js?v=2026121204" defer></script>
 </body>
 </html>

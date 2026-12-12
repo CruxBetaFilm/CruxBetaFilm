@@ -232,6 +232,10 @@ button { font: inherit; color: inherit; }
 .clip__frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 4px; background: #0b0b0b; }
 .clip--wide .clip__frame { aspect-ratio: 16 / 9; }
 .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Avance silencioso encima del póster: aparece cuando ya se está reproduciendo */
+.clip .clip__preview { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.clip__frame.is-live .clip__preview { opacity: 1; }
+.clip.is-playing .clip__preview { display: none; }
 .clip__play { position: absolute; inset: 0; display: none; place-items: center; padding: 0; border: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .45)); cursor: pointer; }
 .js .clip__play { display: grid; }
 .clip.is-playing .clip__play { display: none; }
@@ -379,6 +383,30 @@ button { font: inherit; color: inherit; }
 .pick span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #3a3a3a; font-weight: 550; cursor: pointer; user-select: none; }
 .pick input:checked + span { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
 .pick input:focus-visible + span { outline: 2px solid var(--blanco); outline-offset: 3px; }
+/* Cantidad de reels */
+.qty { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 16px; border: 1px solid #3a3a3a; border-radius: var(--radio); }
+.qty[hidden] { display: none; }
+.qty__label { font-weight: 600; white-space: nowrap; }
+.qty__ctrl { display: flex; align-items: center; gap: 4px; }
+.qty__btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3a3a3a; background: transparent; color: var(--blanco); font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.qty__btn:hover { border-color: var(--blanco); }
+.qty__btn:focus-visible { outline: 2px solid var(--blanco); outline-offset: 2px; }
+@media (max-width: 419px) { .qty { gap: 10px; padding-left: 12px; } .qty__btn { width: 40px; height: 40px; } }
+.qty__value { min-width: 2.2em; text-align: center; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+/* Referencia de precio */
+.estimate { padding: 20px; border-radius: var(--radio); background: var(--negro); border: 1px solid var(--linea); }
+.estimate__label { color: var(--gris); font-size: .875rem; }
+.estimate__total { margin-top: 6px; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem); line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+.estimate__total small { white-space: nowrap; font-stretch: 100%; font-weight: 500; font-size: .9375rem; color: var(--gris); }
+.estimate__lines { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.estimate__lines:empty { display: none; }
+.estimate__lines li { display: flex; justify-content: space-between; gap: 16px; font-size: .9375rem; color: var(--gris); }
+.estimate__lines b { color: var(--blanco); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.estimate__tip { margin-top: 14px; padding: 10px 12px; border-radius: var(--radio); background: rgba(229, 37, 28, .12); border: 1px solid rgba(229, 37, 28, .45); font-size: .9375rem; }
+.estimate__tip[hidden] { display: none; }
+.estimate__note { margin-top: 12px; color: #74746f; font-size: .8125rem; line-height: 1.5; }
+.custom__alt { margin-top: 10px; }
+.custom__alt a { color: var(--blanco); text-underline-offset: 3px; }
 .qf__fields { display: grid; gap: 16px; }
 @media (min-width: 640px) { .qf__fields { grid-template-columns: 1fr 1fr; } }
 .field { display: grid; gap: 8px; font-weight: 600; font-size: .9375rem; }
@@ -430,5 +458,5 @@ button { font: inherit; color: inherit; }
   .js .hud__state-log { display: none; }
   .js .hud__state-final { display: inline; }
   .hud__rec i, .rec-dot { animation: none; }
-  .btn, .wa-float, .work__btn img, .clip__icon, .monitor__play { transition: none; }
+  .btn, .wa-float, .work__btn img, .clip__icon, .monitor__play, .clip .clip__preview { transition: none; }
 }

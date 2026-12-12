@@ -40,6 +40,16 @@ img/producto/           Fotos originales (la página ya no las carga)
 
 **Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar.
 
+**Calculadora de inversión.** Está en la sección `#cotizar`. Los precios “desde” de cada pieza van en `data-desde` de cada opción en `index.html`, y los planes mensuales (reels, fotos y precio) en la lista `planes` de `main.js`. Si cambias precios en la sección de paquetes, cámbialos también ahí. El mensaje de WhatsApp incluye la referencia que vio el cliente.
+
+**Avances en movimiento.** Cada video tiene un avance de 4 segundos sin sonido en `assets/video/previa/` (marcado con `data-preview` en su tarjeta). En computadora se reproduce al dejar el mouse encima; en celular, cuando la tarjeta está a la vista; el reel destacado (`data-auto`) se mueve solo al verlo. No se activa si la persona pidió menos movimiento o ahorro de datos. Para crear uno nuevo (4 s desde el segundo 3, vertical):
+
+```
+ffmpeg -ss 3 -t 4 -i video.mp4 -an -vf "scale=540:-2:flags=lanczos,fps=24,format=yuv420p" -c:v libx264 -preset veryfast -crf 28 -movflags +faststart previa/video.mp4
+```
+
+Usa 960 de ancho para videos horizontales y 720 para el reel destacado.
+
 **Portafolio.** Exporta la foto en WebP a 640 px y 1600 px de ancho y guárdala en `assets/img/trabajo/` con un nombre sin espacios. Copia una línea `<li class="work__item">` en `index.html` y cambia rutas y descripción. `data-cat` acepta `gastronomia` o `producto`.
 
 ## Rendimiento
