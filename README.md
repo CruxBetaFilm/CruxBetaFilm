@@ -55,7 +55,15 @@ El botón flotante de WhatsApp se oculta mientras se ven los botones de la porta
 
 **Reel principal.** El botón “Ver reel” de la portada (`data-reel`) y el reel destacado de la sección de video usan `assets/video/demo-reel.mp4`. Si cambias el reel, actualiza la duración en el botón (“Ver reel · 15 s”) y en la ficha de créditos (Formato).
 
-**Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar.
+**Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar. Clientes que se nombran: La Pastelería de Gerónimo, Cornalina, Saison Collection y Alpino Chipinque; los demás se describen por su giro (por ejemplo, "marca de quesos" o "marca de seguridad industrial").
+
+Para subir un video nuevo desde el archivo maestro (vertical 4K): versión web de 720×1280 con audio, un avance de 4 s y su foto.
+
+```
+ffmpeg -i maestro.mp4 -vf "scale=720:1280:flags=lanczos,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 23 -maxrate 2M -bufsize 4M -profile:v high -g 60 -c:a aac -b:a 128k -ac 2 -movflags +faststart video.mp4
+ffmpeg -ss 3 -t 4 -i maestro.mp4 -an -vf "scale=540:960:flags=lanczos,hqdn3d=1.5:1.5:4:4,fps=30,format=yuv420p" -c:v libx264 -preset slow -crf 28 -maxrate 1M -bufsize 2M -movflags +faststart previa/video.mp4
+ffmpeg -ss 5 -i maestro.mp4 -frames:v 1 -vf "scale=720:1280:flags=lanczos" -c:v libwebp -quality 80 video.webp
+```
 
 **Calculadora de inversión.** Está en la sección `#cotizar`. Los precios “desde” de cada pieza van en `data-desde` de cada opción en `index.html`, y los planes mensuales (reels, fotos y precio) en la lista `planes` de `main.js`. Si cambias precios en la sección de paquetes, cámbialos también ahí. El mensaje de WhatsApp incluye la referencia que vio el cliente.
 

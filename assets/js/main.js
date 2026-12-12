@@ -67,10 +67,10 @@
     movil: [
       [0, 'Spot de producto', 'Marca de quesos'],
       [2.12, 'Alpino Chipinque', 'Frontenis 2026'],
-      [6.12, 'Video de producto', 'Demo reel'],
-      [7.92, 'Alpino Chipinque', 'Frontenis 2026'],
-      [11.21, 'Reel para restaurante', 'Comida para redes'],
-      [13.21, 'Reel de estilo de vida', 'Demo reel']
+      [6.12, 'Saison Collection', 'Colección navideña'],
+      [8.25, 'Alpino Chipinque', 'Frontenis 2026'],
+      [11.54, 'Video corporativo', 'Iluminación industrial'],
+      [14.54, 'Saison Collection', 'Comercial navideño']
     ]
   };
   var hero = document.querySelector('.hero');
