@@ -1,668 +1,504 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Crux&Beta Film - Fotografía & Video</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crux &amp; Beta Film | Productora audiovisual en Monterrey: reels, spots y fotografía</title>
+  <meta name="description" content="Productora audiovisual en Monterrey. Reels, spots comerciales y fotografía de producto con calidad de cine: cámara full frame, perfil LOG y luz de estudio. Paquetes desde $9,900 MXN. Facturamos.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://cruxbetafilm.github.io/CruxBetaFilm/">
 
-  <!-- Tailwind CDN (ok para pruebas; en producción conviene build) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet"/>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Crux &amp; Beta Film">
+  <meta property="og:title" content="Crux &amp; Beta Film | Video y foto con calidad de cine para tu negocio">
+  <meta property="og:description" content="Reels, spots comerciales y fotografía en Monterrey. Paquetes desde $9,900 MXN + IVA. Cotiza por WhatsApp.">
+  <meta property="og:url" content="https://cruxbetafilm.github.io/CruxBetaFilm/">
+  <meta property="og:image" content="https://cruxbetafilm.github.io/CruxBetaFilm/assets/brand/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <style>
-    :root{
-      --black:#0a0a0a; --gray-900:#121212; --gray-800:#1e1e1e; --border:rgba(255,255,255,.14);
-      --gold:#c8a035; --gold-2:#a07a18; --gold-3:#f3e2a5; --accent:#c47c3b;
-    }
-    html,body{height:100%}
-    body{
-      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-      background:var(--black); color:#ececec
-    }
-    .hidden-route{display:none!important}
-    .subtext{color:#d8d8d8}
-    body.lock{height:100vh;overflow:hidden}
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 
-    /* ===== Botones / paneles ===== */
-    .btn-gold{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--gold-3),var(--gold));color:#141414;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 28px rgba(200,160,53,.22);transition:transform .18s ease,filter .18s ease}
-    .btn-gold:hover{transform:translateY(-1px);filter:brightness(1.06)}
-    .btn-gold-outline{position:relative;overflow:hidden;background:rgba(255,255,255,.02);color:var(--gold-3);border:1px solid rgba(200,160,53,.55);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:transform .18s ease,filter .18s ease}
-    .btn-gold-outline:hover{transform:translateY(-1px);filter:brightness(1.08)}
-    .btn-sheen::after{content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(12deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:sheen 2.2s infinite;mix-blend-mode:screen}
-    @keyframes sheen{0%{transform:translateX(-120%) skewX(12deg)}60%{transform:translateX(120%) skewX(12deg)}100%{transform:translateX(120%) skewX(12deg)}}
+  <link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero/hero-720.webp" imagesrcset="assets/img/hero/hero-720.webp 720w, assets/img/hero/hero-1080.webp 1080w" imagesizes="(min-width: 1040px) 40vw, 100vw">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/main.css">
 
-    .panel{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.6);backdrop-filter:blur(8px);border-radius:16px}
-    .card{position:relative;border:1px solid var(--border);background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.02) inset,0 20px 60px -20px rgba(0,0,0,.6);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;border-radius:14px}
-    .card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(212,175,55,.18) inset,0 30px 80px -20px rgba(212,175,55,.25);border-color:rgba(212,175,55,.35)}
-    .badge-accent{background:linear-gradient(180deg,rgba(196,124,59,.95),rgba(160,122,24,.95));color:#fff;border:1px solid rgba(255,255,255,.18)}
-
-    /* ===== Portafolio ===== */
-    .tabbar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
-    .tab-btn{padding:.55rem 1rem;border:1px solid rgba(200,160,53,.45);border-radius:9999px;font-weight:800;letter-spacing:.2px;background:rgba(255,255,255,.02);color:var(--gold-3);cursor:pointer;transition:.18s}
-    .tab-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
-    .tab-btn.active{background:linear-gradient(180deg,var(--gold-3),var(--gold));color:#111;box-shadow:0 8px 22px rgba(200,160,53,.28)}
-    .subtabs{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0 1.25rem}
-    .subtab-btn{padding:.4rem .85rem;border:1px dashed rgba(200,160,53,.35);border-radius:9999px;font-weight:700;color:#e7e7e7;background:rgba(255,255,255,.02);cursor:pointer}
-    .subtab-btn.active{border-style:solid;color:#111;background:linear-gradient(180deg,var(--gold-3),var(--gold))}
-
-    /* GRID con alturas variables, mantiene el orden de 1..43 */
-    .grid-wrap{
-      display:grid;
-      grid-template-columns:repeat(1,minmax(0,1fr));
-      grid-auto-rows:8px;
-      gap:16px;
-    }
-    @media(min-width:640px){.grid-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(min-width:1024px){.grid-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(min-width:1280px){.grid-wrap{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-    .slot{
-      position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;
-      background:rgba(255,255,255,.04);
-      box-shadow:0 0 0 1px rgba(255,255,255,.02) inset, 0 20px 60px -20px rgba(0,0,0,.6);
-      -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
-    }
-    .slot img{display:block;width:100%;height:auto}
-    .slot--empty{display:flex;align-items:center;justify-content:center;min-height:160px;border:1px dashed rgba(200,160,53,.35);background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,.03));color:#cbb77a;border-radius:14px}
-    .slot--empty .plus{font-size:28px;line-height:1;opacity:.7}
-
-    /* Lightbox */
-    #lightbox::backdrop{background:rgba(0,0,0,.85)}
-    #lightbox[open]{padding:0;border:0;background:transparent}
-    #lightbox{padding:0;border:0;background:transparent}
-    .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:12px}
-    .lb-inner{
-      position:relative;
-      width:auto; height:auto;
-      max-width:92vw; max-height:92vh;
-      overflow:hidden;border-radius:12px;margin:auto;background:#000;touch-action:none;
-    }
-    .lb-img{
-      display:block;max-width:100%;max-height:100%;
-      width:auto;height:auto;object-fit:contain;
-      user-select:none;-webkit-user-drag:none;
-      transform:translate(0,0) scale(1);
-      will-change:transform;
-      cursor:zoom-in;
-    }
-    .lb-close{
-      position:absolute;top:8px;right:8px;z-index:3;
-      width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.25);
-      background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:40px;text-align:center;
-    }
-    .lb-close:hover{background:rgba(0,0,0,.8)}
-    .lb-ctrl{
-      position:absolute;top:50%;transform:translateY(-50%);
-      background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.25);
-      width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:24px
-    }
-    .lb-ctrl:hover{background:rgba(0,0,0,.8)}
-    #lbPrev{left:8px} #lbNext{right:8px}
-
-    .lb-zoom-hint{
-      position:absolute;right:56px;top:8px;z-index:3;
-      display:flex;align-items:center;gap:6px;
-      background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.2);
-      padding:6px 10px;border-radius:10px;font-size:13px
-    }
-    .lb-zoom-hint svg{width:18px;height:18px}
-
-    img{user-select:none;-webkit-user-drag:none}
-  </style>
-</head>
-
-<body class="min-h-screen">
-  <!-- HOME -->
-  <section data-route="home" class="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
-    <div class="pointer-events-none absolute inset-0 opacity-25 grayscale bg-[url('https://images.unsplash.com/photo-1499084732479-de2c02d45fc4?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center"></div>
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 to-black/90"></div>
-    <div class="relative z-10 text-center max-w-3xl">
-      <img src="https://raw.githubusercontent.com/edgarces9/Mi-primera-p-gina-/main/IMG_1135.png" alt="Logo de Crux&Beta Film" class="mx-auto mb-5 rounded-full w-32 h-32 border border-white/20 object-cover"/>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight bg-clip-text text-transparent" style="background-image:linear-gradient(90deg,var(--gold-3),var(--gold),var(--gold-2))">Crux&Beta Film</h1>
-      <p class="mt-3 text-lg sm:text-2xl subtext">Fotografía &amp; Video con un look formal y atemporal</p>
-      <nav class="mt-7 flex flex-wrap items-center justify-center gap-3" aria-label="Navegación principal">
-        <a href="#paquetes"  class="btn-gold btn-sheen font-extrabold px-6 py-3 rounded-full">Ver paquetes</a>
-        <a href="#contacto"  class="btn-gold-outline btn-sheen font-extrabold px-6 py-3 rounded-full">Contacto</a>
-        <a href="#portafolio" class="btn-gold-outline btn-sheen font-extrabold px-6 py-3 rounded-full">Portafolio</a>
-        <a href="#opiniones" class="btn-gold-outline btn-sheen font-extrabold px-6 py-3 rounded-full">Opiniones</a>
-      </nav>
-    </div>
-  </section>
-
-  <!-- PAQUETES -->
-  <section data-route="paquetes" class="hidden-route min-h-screen flex items-center justify-center px-4 py-12">
-    <div class="panel max-w-6xl w-full rounded-2xl p-6 sm:p-10 bg-black/40">
-      <div class="flex items-center gap-3 mb-6">
-        <a href="#home" class="btn-gold-outline btn-sheen px-4 py-2 rounded-full font-bold">← Volver</a>
-        <h2 class="text-3xl sm:text-4xl font-extrabold">Paquetes</h2>
-      </div>
-
-      <div class="text-center mb-10">
-        <h3 class="text-4xl font-extrabold mb-2" style="color:var(--gold-3)">Construye la imagen de tu negocio</h3>
-        <p class="subtext text-lg sm:text-xl">Selecciona el paquete que mejor se adapte a tus objetivos.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="card p-6">
-          <div class="flex flex-col h-full">
-            <h4 class="text-2xl font-extrabold mb-2" style="color:var(--gold-3)">Paquete Inicio</h4>
-            <p class="text-sm subtext mb-4">Ideal para comenzar a impulsar tu marca.</p>
-            <div class="text-4xl font-extrabold mb-4">$8,900 MXN</div>
-            <ul class="space-y-3 text-base list-disc list-inside flex-grow subtext">
-              <li><strong class="text-white">20 fotografías</strong> editadas</li>
-              <li><strong class="text-white">3 videos cortos</strong> (30–45s)</li>
-            </ul>
-            <a href="#contacto" class="btn-gold btn-sheen px-5 py-2 rounded-full font-bold mt-6 text-center">Contratar</a>
-          </div>
-        </div>
-
-        <div class="card p-8 bg-white/5 ring-2 ring-[color:var(--gold-3)] transform scale-105 transition-all duration-300 relative">
-          <span class="badge-accent absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 text-sm font-bold rounded-full shadow-lg">Más Popular</span>
-          <div class="flex flex-col h-full">
-            <h4 class="text-3xl font-extrabold mb-2" style="color:var(--gold-3)">Paquete Crecimiento</h4>
-            <p class="text-sm subtext mb-4">Acelera tu crecimiento con contenido completo.</p>
-            <div class="text-5xl font-extrabold mb-4">$13,900 MXN</div>
-            <ul class="space-y-3 text-base list-disc list-inside flex-grow subtext">
-              <li><strong class="text-white">30 fotografías</strong> editadas</li>
-              <li><strong class="text-white">5 videos cortos</strong> (30–45s)</li>
-              <li><strong class="text-white">1 video largo</strong> (1–2 min)</li>
-            </ul>
-            <a href="#contacto" class="btn-gold btn-sheen px-5 py-2 rounded-full font-bold mt-6 text-center">Contratar</a>
-          </div>
-        </div>
-
-        <div class="card p-6">
-          <div class="flex flex-col h-full">
-            <h4 class="text-2xl font-extrabold mb-2" style="color:var(--gold-3)">Paquete Impacto</h4>
-            <p class="text-sm subtext mb-4">Campaña integral para dominar tu mercado.</p>
-            <div class="text-4xl font-extrabold mb-4">$21,900 MXN</div>
-            <ul class="space-y-3 text-base list-disc list-inside flex-grow subtext">
-              <li><strong class="text-white">50 fotografías</strong> editadas</li>
-              <li><strong class="text-white">8 videos cortos</strong> (30–45s)</li>
-              <li><strong class="text-white">2 videos largos</strong> (1–2 min)</li>
-              <li><strong class="text-white">10 fotos de producto</strong> adicionales</li>
-            </ul>
-            <a href="#contacto" class="btn-gold btn-sheen px-5 py-2 rounded-full font-bold mt-6 text-center">Contratar</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center subtext mt-12 text-sm sm:text-base">
-        <p class="mb-2">⚡ Edición profesional y entrega digital en alta calidad.</p>
-        <p class="mb-2">💳 50% de anticipo para reservar fecha.</p>
-        <p class="mb-2 font-extrabold text-white">⏳ Entrega estimada: 7 días hábiles.</p>
-        <p>📌 Precios sujetos a IVA.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- OPINIONES -->
-  <section data-route="opiniones" class="hidden-route min-h-screen flex items-center justify-center px-4 py-10">
-    <div class="panel max-w-5xl w-full p-6 sm:p-10 bg-black/40">
-      <div class="flex items-center gap-3 mb-6">
-        <a href="#home" class="btn-gold-outline btn-sheen px-4 py-2 rounded-full font-bold">← Volver</a>
-        <h2 class="text-3xl sm:text-4xl font-extrabold">Opiniones</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <blockquote class="card p-6"><h4 class="text-lg font-extrabold mb-2" style="color:var(--gold-3)">“Excelente experiencia”</h4><p class="subtext">“Subió nuestras reservas en brunch en 3 semanas. Fotografía que parece cine.” — Cornalina</p></blockquote>
-        <blockquote class="card p-6"><h4 class="text-lg font-extrabold mb-2" style="color:var(--gold-3)">“Entrega puntual”</h4><p class="subtext">“Fotos y video highlight justo como lo queríamos. Recomendado.” — Cliente social</p></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTAFOLIO -->
-  <section data-route="portafolio" class="hidden-route min-h-screen flex items-center justify-center px-4 py-10">
-    <div class="panel max-w-7xl w-full p-6 sm:p-10 bg-black/40">
-      <div class="flex items-center gap-3 mb-6">
-        <a href="#home" class="btn-gold-outline btn-sheen px-4 py-2 rounded-full font-bold">← Volver</a>
-        <h2 class="text-3xl sm:text-4xl font-extrabold">Portafolio</h2>
-      </div>
-
-      <div class="tabbar mb-6" role="tablist" aria-label="Categorías principales">
-        <button class="tab-btn active" data-tab="fotografia" role="tab" aria-controls="tab-fotografia">Fotografía</button>
-        <button class="tab-btn" data-tab="video" role="tab" aria-controls="tab-video">Video</button>
-      </div>
-
-      <section id="tab-fotografia" class="tab-pane">
-        <div class="subtabs" role="tablist" aria-label="Subcategorías fotografía">
-          <button class="subtab-btn active" data-subtab="producto" role="tab" aria-controls="sub-producto">Producto</button>
-          <button class="subtab-btn" data-subtab="registro" role="tab" aria-controls="sub-registro">Registro</button>
-        </div>
-        <div id="sub-producto" class="subpane">
-          <div class="grid-wrap" id="grid-producto" aria-live="polite"></div>
-        </div>
-        <div id="sub-registro" class="subpane hidden">
-          <div class="grid-wrap" id="grid-registro" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section id="tab-video" class="tab-pane hidden">
-        <div class="subtabs" role="tablist" aria-label="Subcategorías video">
-          <button class="subtab-btn active" data-subtab="general" role="tab" aria-controls="sub-general">General</button>
-          <button class="subtab-btn" data-subtab="redes" role="tab" aria-controls="sub-redes">Redes Sociales</button>
-        </div>
-        <div id="sub-general" class="subpane">
-          <div class="grid-wrap" id="grid-video-general" aria-live="polite"></div>
-        </div>
-        <div id="sub-redes" class="subpane hidden">
-          <div class="grid-wrap" id="grid-video-redes" aria-live="polite"></div>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section data-route="contacto" class="hidden-route min-h-screen flex items-center justify-center px-4 py-10">
-    <div class="panel max-w-5xl w-full p-6 sm:p-10 bg-black/40">
-      <div class="flex items-center gap-3 mb-6">
-        <a href="#home" class="btn-gold-outline btn-sheen px-4 py-2 rounded-full font-bold">← Volver</a>
-        <h2 class="text-3xl sm:text-4xl font-extrabold">Contacto</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="card p-6"><h4 class="text-lg font-extrabold mb-2" style="color:var(--gold-3)">WhatsApp</h4><p class="subtext">Tap para conversar: <a href="https://tapni.com/cruxbetafilm" class="underline" target="_blank" rel="noopener">cruxbetafilm</a></p><a href="https://tapni.com/cruxbetafilm" target="_blank" rel="noopener" class="btn-gold btn-sheen mt-4 inline-block px-5 py-2 rounded-full font-bold">Abrir chat</a></div>
-        <div class="card p-6"><h4 class="text-lg font-extrabold mb-2" style="color:var(--gold-3)">Cobertura</h4><p class="subtext">Monterrey y área metropolitana. Viajes a otros estados bajo agenda.</p></div>
-        <div class="card p-6"><h4 class="text-lg font-extrabold mb-2" style="color:var(--gold-3)">Entrega</h4><p class="subtext">Fotos en 7 días. Video highlight en 7–10 días.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIGHTBOX -->
-  <dialog id="lightbox">
-    <div class="lb-stage">
-      <button id="lbClose" class="lb-close" aria-label="Cerrar">×</button>
-      <div class="lb-zoom-hint" id="lbHint" aria-hidden="true" title="Clic para ampliar / otro clic para salir de zoom">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.49 21.49 20l-5.99-6zM4 9.5C4 6.46 6.46 4 9.5 4S15 6.46 15 9.5 12.54 15 9.5 15 4 12.54 4 9.5z"/></svg>
-        <span>Zoom</span>
-      </div>
-      <button id="lbPrev" class="lb-ctrl" aria-label="Anterior">‹</button>
-      <div class="lb-inner" id="lbInner">
-        <img id="lbImg" class="lb-img" alt="Foto" />
-      </div>
-      <button id="lbNext" class="lb-ctrl" aria-label="Siguiente">›</button>
-    </div>
-  </dialog>
-
-  <!-- MODAL video -->
-  <dialog id="videoModal" style="padding:0;border:0;background:transparent">
-    <div style="position:relative;width:min(92vw,1000px);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden">
-      <iframe id="videoFrame" src="" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-    </div>
-  </dialog>
-
-  <script>
-    /* ====== Router por hash ====== */
-    (function(){
-      const sections = Array.from(document.querySelectorAll('[data-route]'));
-      const routes = sections.map(s => s.getAttribute('data-route'));
-      let portfolioInitialized = false;
-
-      function show(route){
-        sections.forEach(s => s.classList.toggle('hidden-route', s.getAttribute('data-route')!==route));
-        document.body.classList.toggle('lock', route==='home');
-        window.scrollTo({ top: 0, behavior: 'auto' });
-
-        if (route === 'portafolio') {
-          if (!portfolioInitialized) {
-            initPortfolio(false);     // ya precargamos; aquí solo reflow final
-            portfolioInitialized = true;
-          } else {
-            reflowGrid(gridProducto);
-          }
-        }
-      }
-      function render(){
-        let route = (location.hash || '#home').slice(1);
-        if (!routes.includes(route)) route = 'home';
-        show(route);
-      }
-      window.addEventListener('hashchange', render);
-      document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href^="#"]');
-        if (!a) return;
-        const target = (a.getAttribute('href') || '#home').slice(1);
-        if (routes.includes(target)) {
-          e.preventDefault();
-          if (location.hash.slice(1) !== target) location.hash = '#' + target;
-          else show(target);
-        }
-      });
-      render();
-
-      // 🔥 Precarga del portafolio apenas se monta la página
-      window.addEventListener('DOMContentLoaded', () => {
-        initPortfolio(true); // preloadOnly = true (carga archivos en bg)
-      });
-    })();
-
-    /* ====== Helpers Portafolio ====== */
-    function videoThumb(url){
-      const yt = String(url).match(/(?:youtube\.com\/(?:embed\/|watch\?v=)|youtu\.be\/)([\w-]{6,})/);
-      if (yt) return `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg`;
-      const vm = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      if (vm) return 'https://via.placeholder.com/800x450?text=Vimeo+Video';
-      return 'https://via.placeholder.com/800x450?text=Video';
-    }
-
-    function renderVideos(list, grid){
-      grid.innerHTML = '';
-      const MAX = 10;
-      const filled = (list || []).slice(0,MAX);
-      filled.forEach((url,i)=>{
-        const div = document.createElement('div');
-        div.className = 'slot';
-        const img = document.createElement('img');
-        img.src = videoThumb(url);
-        img.alt = `Video ${i+1}`;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        div.appendChild(img);
-        div.addEventListener('click', ()=> openVideo(url));
-        grid.appendChild(div);
-      });
-      for(let i=filled.length;i<MAX;i++){
-        const ph = document.createElement('div');
-        ph.className = 'slot--empty';
-        ph.innerHTML = `<div class='plus'>+ slot ${i+1}/10</div>`;
-        grid.appendChild(ph);
-      }
-    }
-
-    /* ====== Lightbox con Zoom + Arrastre (sin zoom automático al abrir) ====== */
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbInner = document.getElementById('lbInner');
-    const lbPrev = document.getElementById('lbPrev');
-    const lbNext = document.getElementById('lbNext');
-    const lbClose = document.getElementById('lbClose');
-    const lbHint  = document.getElementById('lbHint');
-
-    let currentList = [], currentIdx = 0;
-    let scale = 1, tx = 0, ty = 0;
-    let dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0, moved = false;
-    let justOpened = false;
-
-    function applyTransform(){
-      lbImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-      lbImg.style.cursor = scale>1 ? (dragging ? 'grabbing' : 'grab') : 'zoom-in';
-    }
-    function resetZoom(){ scale = 1; tx = 0; ty = 0; applyTransform(); }
-
-    function fitLightboxToImage(nw, nh){
-      // Ajusta lbInner al tamaño máximo posible respetando aspecto
-      const maxW = Math.min(window.innerWidth * 0.92, 1200);
-      const maxH = window.innerHeight * 0.92;
-      const ratio = Math.min(maxW / nw, maxH / nh, 1);
-      const w = Math.max(1, Math.floor(nw * ratio));
-      const h = Math.max(1, Math.floor(nh * ratio));
-      lbInner.style.width  = w + 'px';
-      lbInner.style.height = h + 'px';
-    }
-
-    function loadLbImage(url, showHint){
-      resetZoom();
-      lbImg.onload = () => {
-        fitLightboxToImage(lbImg.naturalWidth, lbImg.naturalHeight);
-        if (showHint) {
-          lbHint.style.display = 'flex';
-          setTimeout(()=>{ lbHint.style.display='none'; }, 2000);
-        }
-      };
-      lbImg.src = url;
-    }
-
-    function openLightbox(list,i){
-      currentList=list; currentIdx=i;
-      justOpened = true;
-      loadLbImage(list[i], true);
-      if (typeof lb.showModal==='function') lb.showModal(); else lb.setAttribute('open','');
-      // Anti-“zoom fantasma” del primer click
-      setTimeout(()=>{ justOpened = false; }, 200);
-    }
-    function closeLightbox(){ resetZoom(); lb.close(); }
-    lbClose.addEventListener('click', closeLightbox);
-    window.addEventListener('resize', () => {
-      // Reajusta al redimensionar
-      if (lb.open) fitLightboxToImage(lbImg.naturalWidth||1, lbImg.naturalHeight||1);
-    });
-
-    function nav(step){
-      if (!currentList.length) return;
-      currentIdx=(currentIdx+step+currentList.length)%currentList.length;
-      loadLbImage(currentList[currentIdx], false);
-    }
-    lbPrev.addEventListener('click', ()=> nav(-1));
-    lbNext.addEventListener('click', ()=> nav(1));
-
-    // Zoom manual con click (sin arrastre) + arrastre cuando hay zoom
-    lbInner.addEventListener('pointerdown',(e)=>{
-      if (e.button !== 0) return;
-      lbInner.setPointerCapture(e.pointerId);
-      moved = false;
-      if (scale>1){
-        dragging = true; startX = e.clientX; startY = e.clientY; startTx = tx; startTy = ty;
-        lbImg.style.cursor = 'grabbing';
-      }
-    });
-    lbInner.addEventListener('pointermove',(e)=>{
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
-      tx = startTx + dx; ty = startTy + dy;
-      applyTransform();
-    });
-    lbInner.addEventListener('pointerup',(e)=>{
-      lbInner.releasePointerCapture(e.pointerId);
-      if (justOpened) return; // evita togglear zoom por el click que abrió
-      if (dragging){
-        dragging = false;
-        applyTransform();
-        if (!moved){ toggleZoom(e.clientX, e.clientY); }
-      } else {
-        toggleZoom(e.clientX, e.clientY);
-      }
-    });
-
-    function toggleZoom(clientX, clientY){
-      if (scale === 1){
-        scale = 2.5;
-        // Centra el zoom hacia donde hiciste click
-        const rect = lbImg.getBoundingClientRect();
-        const cx = clientX - rect.left - rect.width/2;
-        const cy = clientY - rect.top  - rect.height/2;
-        tx = -cx*(scale-1); ty = -cy*(scale-1);
-      } else {
-        resetZoom();
-      }
-      applyTransform();
-    }
-
-    window.addEventListener('keydown',(e)=>{
-      if(!lb.open) return;
-      if(e.key==='Escape') closeLightbox();
-      if(e.key==='ArrowLeft') nav(-1);
-      if(e.key==='ArrowRight') nav(1);
-    });
-
-    lb.addEventListener('click', (e)=>{
-      const innerRect = lbInner.getBoundingClientRect();
-      const outside = e.clientX<innerRect.left||e.clientX>innerRect.right||e.clientY<innerRect.top||e.clientY>innerRect.bottom;
-      if(outside) closeLightbox();
-    });
-
-    /* ====== Tabs (Portafolio) ====== */
-    const mainTabs = document.querySelectorAll('.tab-btn');
-    const panes = { fotografia: document.getElementById('tab-fotografia'), video: document.getElementById('tab-video') };
-    mainTabs.forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        if(!btn.dataset.tab) return;
-        mainTabs.forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        const t = btn.dataset.tab;
-        if(panes.fotografia && panes.video){
-          panes.fotografia.classList.toggle('hidden', t!=='fotografia');
-          panes.video.classList.toggle('hidden', t!=='video');
-        }
-        // opcional: reflow al cambiar de pestaña
-        if (t==='fotografia') reflowGrid(gridProducto);
-      });
-    });
-
-    const fotoSubBtns = document.querySelectorAll('#tab-fotografia .subtab-btn');
-    const subFoto = { producto: document.getElementById('sub-producto'), registro: document.getElementById('sub-registro') };
-    fotoSubBtns.forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        fotoSubBtns.forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        const t = btn.dataset.subtab;
-        Object.entries(subFoto).forEach(([k,el])=> el.classList.toggle('hidden', k!==t));
-        reflowGrid(gridProducto);
-      });
-    });
-
-    const videoSubBtns = document.querySelectorAll('#tab-video .subtab-btn');
-    const subVid = { general: document.getElementById('sub-general'), redes: document.getElementById('sub-redes') };
-    videoSubBtns.forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        videoSubBtns.forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        const t = btn.dataset.subtab;
-        Object.entries(subVid).forEach(([k,el])=> el.classList.toggle('hidden', k!==t));
-      });
-    });
-
-    /* ====== Autollenado desde /img/producto ====== */
-    const gridProducto = document.getElementById('grid-producto');
-    const PRODUCTO_DIR   = './img/producto/';
-    const PRODUCTO_COUNT = 43; // foto (1) ... foto (43)
-
-    const EXT_CANDIDATAS = ['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
-    const EXT_MAP = {5:'jpeg',6:'jpeg',7:'jpeg',8:'jpeg',9:'jpeg',10:'jpeg',11:'jpeg',18:'png',19:'png',20:'png',21:'png',39:'png',40:'png',41:'png',42:'png',43:'png'};
-
-    function posiblesURLs(baseDir, i) {
-      const conEspacio = `foto (${i})`;
-      const sinEspacio = `foto(${i})`;
-      const exts = EXT_MAP[i] ? [EXT_MAP[i], ...EXT_CANDIDATAS] : EXT_CANDIDATAS;
-      const urls = [];
-      for (const ext of exts) {
-        urls.push(baseDir + encodeURIComponent(`${conEspacio}.${ext}`));
-        urls.push(baseDir + encodeURIComponent(`${sinEspacio}.${ext}`));
-      }
-      return Array.from(new Set(urls));
-    }
-
-    function cargarConFallback(imgEl, urls, onOk, onFail, idx = 0) {
-      if (idx >= urls.length) { onFail(); return; }
-      imgEl.onload = () => onOk(urls[idx], imgEl);
-      imgEl.onerror = () => cargarConFallback(imgEl, urls, onOk, onFail, idx + 1);
-      imgEl.src = urls[idx];
-    }
-
-    // abre lightbox desde la URL correcta preservando orden visible
-    function openLightboxFrom(okUrl, visibles){
-      const idxVisible = visibles.indexOf(okUrl);
-      openLightbox(visibles, Math.max(idxVisible,0));
-    }
-
-    function renderFotosDesdeCarpetaRobusto(grid, baseDir, count, {preloadOnly=false} = {}) {
-      if (!grid || count <= 0) return;
-      if (!preloadOnly) grid.innerHTML = ''; // si es precarga, no toques DOM visible
-
-      const urlsOK = [];
-      const fallidas = [];
-      const preloadBucket = []; // para precarga con Image()
-
-      for (let i = 1; i <= count; i++) {
-        const candidatos = posiblesURLs(baseDir, i);
-
-        if (preloadOnly) {
-          // 🔥 Precarga en bg (sin afectar layout)
-          const img = new Image();
-          img.decoding = 'async';
-          img.loading = 'eager';
-          cargarConFallback(
-            img,
-            candidatos,
-            (okUrl) => { urlsOK[i] = okUrl; },
-            () => { fallidas.push(i); }
-          );
-          preloadBucket.push(img);
-          continue;
-        }
-
-        // Render normal (cuando ya entraste a #portafolio)
-        const a = document.createElement('a');
-        a.href = '#';
-        a.className = 'slot';
-
-        const img = document.createElement('img');
-        img.alt = `Foto ${i}`;
-        img.setAttribute('draggable','false');
-        // EAGER aquí para que ya estén en caché (las precargamos antes)
-        img.loading = 'eager';
-        img.decoding = 'async';
-
-        a.appendChild(img);
-        grid.appendChild(a);
-
-        cargarConFallback(
-          img,
-          candidatos,
-          (okUrl, el) => {
-            urlsOK[i] = okUrl;
-            a.href = okUrl;
-            // span cuando la imagen tenga dimensiones
-            if (el.complete) setGridSpanForItem(grid, a);
-            else el.onload = ()=> setGridSpanForItem(grid, a);
-
-            a.addEventListener('click', (e) => {
-              e.preventDefault();
-              const visibles = urlsOK.filter(Boolean);
-              openLightboxFrom(okUrl, visibles);
-            });
-          },
-          () => {
-            fallidas.push(i);
-            a.replaceChildren();
-            const ph = document.createElement('div');
-            ph.className = 'slot--empty';
-            ph.innerHTML = `<div class='plus'>No encontrada<br><small>foto ${i}</small></div>`;
-            a.appendChild(ph);
-            setGridSpanForItem(grid, a);
-          }
-        );
-      }
-
-      if (!preloadOnly) {
-        window.addEventListener('resize', ()=> reflowGrid(grid));
-        setTimeout(()=> reflowGrid(grid), 150);
-      }
-    }
-
-    // ==== Masonry-like por JS, SIN reordenar ====
-    function setGridSpanForItem(grid, item){
-      const rowHeight = parseInt(getComputedStyle(grid).getPropertyValue('grid-auto-rows'));
-      const rowGap    = parseInt(getComputedStyle(grid).getPropertyValue('gap'));
-      const content   = item.querySelector('img, .slot--empty');
-      if (!content) return;
-      const height = content.getBoundingClientRect().height || content.offsetHeight || 0;
-      const span = Math.ceil( (height + rowGap) / (rowHeight + rowGap) );
-      item.style.gridRowEnd = `span ${Math.max(span, 1)}`;
-    }
-    function reflowGrid(grid){
-      Array.from(grid.children).forEach(item=> setGridSpanForItem(grid, item));
-    }
-
-    // Init portafolio
-    function initPortfolio(preloadOnly){
-      if (preloadOnly) {
-        // solo dispara la descarga de archivos
-        renderFotosDesdeCarpetaRobusto(gridProducto, PRODUCTO_DIR, PRODUCTO_COUNT, {preloadOnly:true});
-      } else {
-        // renderiza ya con imágenes probablemente en caché
-        renderFotosDesdeCarpetaRobusto(gridProducto, PRODUCTO_DIR, PRODUCTO_COUNT, {preloadOnly:false});
-      }
-    }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Crux & Beta Film",
+    "description": "Productora audiovisual en Monterrey: reels, spots comerciales, video de marca y fotografía de producto con calidad de cine.",
+    "url": "https://cruxbetafilm.github.io/CruxBetaFilm/",
+    "image": "https://cruxbetafilm.github.io/CruxBetaFilm/assets/brand/og-imagen.jpg",
+    "logo": "https://cruxbetafilm.github.io/CruxBetaFilm/assets/brand/icon-512.png",
+    "telephone": "+52 81 1637 1072",
+    "priceRange": "$$",
+    "currenciesAccepted": "MXN",
+    "address": { "@type": "PostalAddress", "addressLocality": "Monterrey", "addressRegion": "Nuevo León", "addressCountry": "MX" },
+    "areaServed": [{ "@type": "City", "name": "Monterrey" }, { "@type": "AdministrativeArea", "name": "Área metropolitana de Monterrey" }],
+    "sameAs": ["https://www.instagram.com/crux.betafilm/"],
+    "makesOffer": [
+      { "@type": "Offer", "name": "Paquete Esencial", "price": "9900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Paquete Signature", "price": "17900", "priceCurrency": "MXN" },
+      { "@type": "Offer", "name": "Paquete Cinema", "price": "29900", "priceCurrency": "MXN" }
+    ]
+  }
   </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top" id="top">
+    <div class="top__inner wrap">
+      <a class="top__logo" href="#top" aria-label="Crux &amp; Beta Film, inicio">
+        <img src="assets/brand/logo-horizontal-blanco.svg" alt="Crux &amp; Beta Film" width="300" height="32">
+      </a>
+      <nav class="top__nav" aria-label="Secciones">
+        <a href="#trabajo">Trabajo</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn--rec btn--small" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20quiero%20cotizar%20un%20proyecto." data-wa="Hola Crux & Beta Film, quiero cotizar un proyecto." data-track="header">Cotizar</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- HERO: el monitor de cámara -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner wrap">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title">Video y foto con calidad de cine para tu negocio</h1>
+          <p class="hero__lead">Productora audiovisual en Monterrey. Grabamos reels, spots comerciales y fotografía con cámara de cine y luz de estudio, para que tu marca se vea a la altura de lo que vale.</p>
+          <div class="hero__actions">
+            <a class="btn btn--rec" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar%20contenido%20para%20mi%20negocio." data-wa="Hola Crux & Beta Film, vi su página y quiero cotizar contenido para mi negocio." data-track="hero">
+              <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+              Cotizar por WhatsApp
+            </a>
+            <a class="btn btn--ghost" href="#paquetes">Ver paquetes y precios</a>
+          </div>
+          <ul class="hero__facts" aria-label="Garantías">
+            <li>Facturamos (CFDI)</li>
+            <li>Garantía de satisfacción</li>
+            <li>Máximo 6 producciones al mes</li>
+          </ul>
+        </div>
+
+        <figure class="monitor" aria-label="Fotografía de una hamburguesa pasando del archivo LOG al color final">
+          <div class="monitor__frame">
+            <img class="monitor__img" src="assets/img/hero/hero-720.webp" srcset="assets/img/hero/hero-720.webp 720w, assets/img/hero/hero-1080.webp 1080w" sizes="(min-width: 1040px) 40vw, 100vw" width="1080" height="1350" alt="Hamburguesa con queso derretido sostenida con ambas manos, fotografiada por Crux &amp; Beta Film" fetchpriority="high">
+            <img class="monitor__log" src="assets/img/hero/hero-720.webp" srcset="assets/img/hero/hero-720.webp 720w, assets/img/hero/hero-1080.webp 1080w" sizes="(min-width: 1040px) 40vw, 100vw" width="1080" height="1350" alt="" aria-hidden="true" decoding="async">
+            <div class="monitor__split" aria-hidden="true"></div>
+            <div class="hud" aria-hidden="true">
+              <span class="hud__rec"><i></i>REC <b class="hud__tc" data-timecode>00:00:00:00</b></span>
+              <span class="hud__spec">4K <span>24p</span></span>
+              <span class="hud__state"><span class="hud__state-log">Archivo LOG</span><span class="hud__state-final">Color final</span></span>
+              <span class="hud__exp">ISO 800 <span>f/2.8</span> <span>3200K</span></span>
+              <span class="hud__corner hud__corner--tl"></span><span class="hud__corner hud__corner--tr"></span>
+              <span class="hud__corner hud__corner--bl"></span><span class="hud__corner hud__corner--br"></span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Prueba social -->
+    <section class="clients" aria-labelledby="clients-title">
+      <div class="wrap clients__inner">
+        <h2 class="clients__title" id="clients-title">Marcas que ya confían en nosotros</h2>
+        <ul class="clients__list">
+          <li>Cornalina</li>
+          <li>La Pastelería de Gerónimo</li>
+          <li>Saison Collection</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Diferencia: LOG vs color final -->
+    <section class="diff section" id="diferencia" aria-labelledby="diff-title">
+      <div class="wrap diff__inner">
+        <div class="diff__copy">
+          <h2 class="h2" id="diff-title">La diferencia se nota en el primer segundo</h2>
+          <p class="lead">En redes, tu cliente decide en un instante si se detiene o sigue de largo. Un celular sirve para el día a día; cuando tu marca necesita verse como líder, grabamos con equipo de cine para que ese instante juegue a tu favor.</p>
+          <dl class="specs">
+            <div class="specs__row">
+              <dt>Sensor full frame en 4K</dt>
+              <dd>Más detalle, mejores tonos de piel y fondos desenfocados que ponen a tu producto al frente. Canon EOS R6 Mark II con lentes serie L.</dd>
+            </div>
+            <div class="specs__row">
+              <dt>Grabamos en LOG y RAW</dt>
+              <dd>Guardamos toda la información de luz para corregir el color en DaVinci Resolve Studio. Tu marca se ve igual en cada pieza, con un look propio.</dd>
+            </div>
+            <div class="specs__row">
+              <dt>Luz de estudio donde estés</dt>
+              <dd>Llevamos luz continua Nanlite de 500 W, flash Godox AD300 Pro y paneles RGB para que la comida, el producto y las personas se vean como en persona, o mejor.</dd>
+            </div>
+            <div class="specs__row">
+              <dt>Audio limpio y tomas estables</dt>
+              <dd>Micrófonos DJI Mic 3 con grabación 32-bit float y estabilizador DJI RS 3 Pro para entrevistas, testimonios y tomas en movimiento.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="compare" style="--pos: 50%">
+          <div class="compare__frame">
+            <img src="assets/img/hero/comparacion-720.webp" srcset="assets/img/hero/comparacion-720.webp 720w, assets/img/hero/comparacion-1080.webp 1080w" sizes="(min-width: 1040px) 40vw, 100vw" width="1080" height="1350" alt="Torre de postres para la hora del té" loading="lazy" decoding="async">
+            <img class="compare__log" src="assets/img/hero/comparacion-720.webp" srcset="assets/img/hero/comparacion-720.webp 720w, assets/img/hero/comparacion-1080.webp 1080w" sizes="(min-width: 1040px) 40vw, 100vw" width="1080" height="1350" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="compare__handle" aria-hidden="true"></div>
+            <span class="compare__tag compare__tag--l" aria-hidden="true">LOG</span>
+            <span class="compare__tag compare__tag--r" aria-hidden="true">Final</span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Comparar archivo LOG contra color final">
+          </div>
+          <figcaption>Arrastra para comparar. Del lado izquierdo, una representación del archivo plano que guarda la cámara; del derecho, la imagen que entregamos después de corregir el color.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="services section" id="servicios" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 class="h2" id="services-title">Lo que hacemos por tu marca</h2>
+        <p class="lead services__lead">No importa tu giro: nos adaptamos al contenido que necesitas para vender.</p>
+        <ul class="services__list">
+          <li class="service">
+            <img class="service__img" src="assets/img/trabajo/hamburguesa-manos-640.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
+            <div>
+              <h3 class="service__title">Reels y contenido para redes</h3>
+              <p>Videos verticales de 15 a 60 segundos pensados para detener el scroll: idea, grabación, edición, subtítulos y color.</p>
+            </div>
+          </li>
+          <li class="service">
+            <img class="service__img" src="assets/img/trabajo/platillo-terciopelo-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
+            <div>
+              <h3 class="service__title">Spots comerciales y video de marca</h3>
+              <p>Piezas de 30 a 90 segundos para anuncios, pantallas, tu web o un lanzamiento, con guion y dirección.</p>
+            </div>
+          </li>
+          <li class="service">
+            <img class="service__img" src="assets/img/trabajo/producto-cajas-640.webp" width="640" height="426" alt="" loading="lazy" decoding="async">
+            <div>
+              <h3 class="service__title">Fotografía de producto y gastronomía</h3>
+              <p>Fotos para menú, apps de entrega, tienda en línea, catálogo y redes, con estilo editorial o fondo limpio.</p>
+            </div>
+          </li>
+          <li class="service">
+            <img class="service__img" src="assets/img/trabajo/emplatado-pinzas-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
+            <div>
+              <h3 class="service__title">Video corporativo y eventos</h3>
+              <p>Entrevistas, testimonios, procesos y cobertura de eventos de empresa, con audio profesional.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section class="work section" id="trabajo" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="work__head">
+          <h2 class="h2" id="work-title">Trabajo reciente</h2>
+          <div class="chips" role="group" aria-label="Filtrar trabajo">
+            <button class="chip" type="button" aria-pressed="true" data-filter="todo">Todo</button>
+            <button class="chip" type="button" aria-pressed="false" data-filter="gastronomia">Gastronomía</button>
+            <button class="chip" type="button" aria-pressed="false" data-filter="producto">Producto</button>
+          </div>
+        </div>
+        <ul class="work__grid" id="work-grid">
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/hamburguesa-manos-1600.webp" aria-label="Ampliar: Hamburguesa con queso derretido sostenida con ambas manos"><img src="assets/img/trabajo/hamburguesa-manos-640.webp" width="640" height="640" alt="Hamburguesa con queso derretido sostenida con ambas manos" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/emplatado-pinzas-1600.webp" aria-label="Ampliar: Chef terminando un platillo con pinzas sobre platos geométricos"><img src="assets/img/trabajo/emplatado-pinzas-640.webp" width="640" height="800" alt="Chef terminando un platillo con pinzas sobre platos geométricos" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="producto"><button class="work__btn" type="button" data-full="assets/img/trabajo/producto-dispositivo-1600.webp" aria-label="Ampliar: Fotografía de producto de un dispositivo de escalada en su empaque"><img src="assets/img/trabajo/producto-dispositivo-640.webp" width="640" height="963" alt="Fotografía de producto de un dispositivo de escalada en su empaque" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/torre-te-1600.webp" aria-label="Ampliar: Torre de postres y sándwiches para la hora del té"><img src="assets/img/trabajo/torre-te-640.webp" width="640" height="800" alt="Torre de postres y sándwiches para la hora del té" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/bebida-flor-1600.webp" aria-label="Ampliar: Bebida con flor sostenida en la mano sobre fondo oscuro"><img src="assets/img/trabajo/bebida-flor-640.webp" width="640" height="800" alt="Bebida con flor sostenida en la mano sobre fondo oscuro" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/cafe-rosa-1440.webp" aria-label="Ampliar: Café y pan dulce sostenidos frente a un fondo rosa"><img src="assets/img/trabajo/cafe-rosa-640.webp" width="640" height="800" alt="Café y pan dulce sostenidos frente a un fondo rosa" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/hamburguesa-silla-dorada-1600.webp" aria-label="Ampliar: Hamburguesa en una silla dorada con cortina de terciopelo rojo"><img src="assets/img/trabajo/hamburguesa-silla-dorada-640.webp" width="640" height="427" alt="Hamburguesa en una silla dorada con cortina de terciopelo rojo" loading="lazy" decoding="async" style="object-position: 42% 50%"></button></li>
+          <li class="work__item" data-cat="producto"><button class="work__btn" type="button" data-full="assets/img/trabajo/producto-cajas-1600.webp" aria-label="Ampliar: Composición de cajas de producto sobre fondo blanco"><img src="assets/img/trabajo/producto-cajas-640.webp" width="640" height="426" alt="Composición de cajas de producto sobre fondo blanco" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/platillo-terciopelo-1600.webp" aria-label="Ampliar: Platillo de carne en salsa sobre mesa de madera con sillón rojo"><img src="assets/img/trabajo/platillo-terciopelo-640.webp" width="640" height="360" alt="Platillo de carne en salsa sobre mesa de madera con sillón rojo" loading="lazy" decoding="async" style="object-position: 48% 50%"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/pastel-geronimo-1600.webp" aria-label="Ampliar: Pastel decorado de La Pastelería de Gerónimo"><img src="assets/img/trabajo/pastel-geronimo-640.webp" width="640" height="427" alt="Pastel decorado de La Pastelería de Gerónimo" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/emplatado-oscuro-1600.webp" aria-label="Ampliar: Manos sirviendo platillos en una mesa con luz baja"><img src="assets/img/trabajo/emplatado-oscuro-640.webp" width="640" height="800" alt="Manos sirviendo platillos en una mesa con luz baja" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/latte-arte-1600.webp" aria-label="Ampliar: Capuchino con arte latte en taza blanca"><img src="assets/img/trabajo/latte-arte-640.webp" width="640" height="800" alt="Capuchino con arte latte en taza blanca" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/platillo-frito-1600.webp" aria-label="Ampliar: Platillo frito con cebolla morada en luz baja"><img src="assets/img/trabajo/platillo-frito-640.webp" width="640" height="800" alt="Platillo frito con cebolla morada en luz baja" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="producto"><button class="work__btn" type="button" data-full="assets/img/trabajo/producto-empaque-1600.webp" aria-label="Ampliar: Empaque de producto fotografiado de frente sobre fondo blanco"><img src="assets/img/trabajo/producto-empaque-640.webp" width="640" height="502" alt="Empaque de producto fotografiado de frente sobre fondo blanco" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/mimosa-1600.webp" aria-label="Ampliar: Mimosa con cereza junto a botella de vino espumoso"><img src="assets/img/trabajo/mimosa-640.webp" width="640" height="1138" alt="Mimosa con cereza junto a botella de vino espumoso" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/sandwich-mano-1600.webp" aria-label="Ampliar: Sándwich sostenido en la mano con luz lateral"><img src="assets/img/trabajo/sandwich-mano-640.webp" width="640" height="960" alt="Sándwich sostenido en la mano con luz lateral" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/postres-hojaldre-1600.webp" aria-label="Ampliar: Postres de hojaldre con nuez y fresa"><img src="assets/img/trabajo/postres-hojaldre-640.webp" width="640" height="960" alt="Postres de hojaldre con nuez y fresa" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/te-tartas-1440.webp" aria-label="Ampliar: Taza de té y tartas de fruta sobre tablas de madera"><img src="assets/img/trabajo/te-tartas-640.webp" width="640" height="800" alt="Taza de té y tartas de fruta sobre tablas de madera" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/desayuno-te-1600.webp" aria-label="Ampliar: Desayuno servido mientras se sirve té en la mesa"><img src="assets/img/trabajo/desayuno-te-640.webp" width="640" height="360" alt="Desayuno servido mientras se sirve té en la mesa" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/ensalada-tenedor-1440.webp" aria-label="Ampliar: Bocado de ensalada en tenedor sobre fondo amarillo"><img src="assets/img/trabajo/ensalada-tenedor-640.webp" width="640" height="800" alt="Bocado de ensalada en tenedor sobre fondo amarillo" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="producto"><button class="work__btn" type="button" data-full="assets/img/trabajo/producto-tiras-1600.webp" aria-label="Ampliar: Empaques de producto fotografiados sobre fondo blanco"><img src="assets/img/trabajo/producto-tiras-640.webp" width="640" height="426" alt="Empaques de producto fotografiados sobre fondo blanco" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/desayuno-ingles-1600.webp" aria-label="Ampliar: Desayuno inglés con huevo, tocino y frijoles"><img src="assets/img/trabajo/desayuno-ingles-640.webp" width="640" height="335" alt="Desayuno inglés con huevo, tocino y frijoles" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/pizza-cenital-1440.webp" aria-label="Ampliar: Pizza artesanal vista desde arriba en mesa de madera"><img src="assets/img/trabajo/pizza-cenital-640.webp" width="640" height="800" alt="Pizza artesanal vista desde arriba en mesa de madera" loading="lazy" decoding="async"></button></li>
+          <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/pastel-rebanadas-1600.webp" aria-label="Ampliar: Rebanadas de pastel en primer plano"><img src="assets/img/trabajo/pastel-rebanadas-640.webp" width="640" height="800" alt="Rebanadas de pastel en primer plano" loading="lazy" decoding="async"></button></li>
+        </ul>
+        <button class="btn btn--line work__toggle" type="button" data-work-more hidden>Ver más trabajo</button>
+        <p class="work__more">¿Quieres ver video en movimiento? Mira nuestros reels en Instagram: <a href="https://www.instagram.com/crux.betafilm/" target="_blank" rel="noopener">@crux.betafilm</a></p>
+      </div>
+    </section>
+
+    <!-- Paquetes -->
+    <section class="plans section" id="paquetes" aria-labelledby="plans-title">
+      <div class="wrap">
+        <div class="plans__head">
+          <div>
+            <h2 class="h2" id="plans-title">Paquetes y precios</h2>
+            <p class="lead">Precios claros en pesos mexicanos, más IVA. Elige un proyecto único o un plan mensual con 15% de descuento.</p>
+          </div>
+          <div class="toggle" role="group" aria-label="Tipo de contratación">
+            <button type="button" class="toggle__btn" aria-pressed="true" data-mode="unico">Proyecto único</button>
+            <button type="button" class="toggle__btn" aria-pressed="false" data-mode="mensual">Plan mensual <span class="toggle__save">−15%</span></button>
+          </div>
+        </div>
+
+        <p class="promo" data-promo-hasta="2027-01-31" hidden>
+          <span class="promo__mark" aria-hidden="true"></span>
+          <span><strong>Bono de lanzamiento:</strong> reserva tu producción antes del <span data-promo-fecha>31 de enero</span> y te regalamos 1 reel extra (valor $2,900).</span>
+        </p>
+
+        <div class="plans__grid">
+          <article class="plan" aria-labelledby="plan-esencial">
+            <h3 class="plan__name" id="plan-esencial">Esencial</h3>
+            <p class="plan__for">Para empezar a verte profesional en redes.</p>
+            <p class="plan__price"><span class="plan__amount" data-unico="9,900" data-mensual="8,400">$9,900</span> <span class="plan__unit" data-unico="MXN + IVA" data-mensual="MXN + IVA al mes">MXN + IVA</span></p>
+            <ul class="plan__list">
+              <li>Producción de hasta 4 horas en tu negocio</li>
+              <li>20 fotografías editadas</li>
+              <li>3 reels verticales de 15 a 30 segundos</li>
+              <li>Corrección de color profesional</li>
+              <li>Formatos para Instagram, Facebook, TikTok y Google</li>
+              <li>Entrega en 7 días hábiles</li>
+            </ul>
+            <a class="btn btn--line plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20paquete%20Esencial." data-wa="Hola Crux & Beta Film, me interesa el paquete Esencial ({modo})." data-track="plan-esencial">Quiero el Esencial</a>
+          </article>
+
+          <article class="plan plan--featured" aria-labelledby="plan-signature">
+            <p class="plan__badge"><span aria-hidden="true"></span>Más elegido</p>
+            <h3 class="plan__name" id="plan-signature">Signature</h3>
+            <p class="plan__for">Contenido completo para un mes de redes y anuncios.</p>
+            <p class="plan__price"><span class="plan__amount" data-unico="17,900" data-mensual="15,200">$17,900</span> <span class="plan__unit" data-unico="MXN + IVA" data-mensual="MXN + IVA al mes">MXN + IVA</span></p>
+            <ul class="plan__list">
+              <li>Producción de día completo, hasta 8 horas</li>
+              <li>Guion y lista de tomas antes de grabar</li>
+              <li>30 fotografías editadas</li>
+              <li>6 reels verticales de 15 a 30 segundos</li>
+              <li>1 video de marca de 60 a 90 segundos, horizontal y vertical</li>
+              <li>Audio profesional para entrevistas o testimonios</li>
+              <li>Entrega en 7 a 10 días hábiles</li>
+            </ul>
+            <a class="btn btn--rec plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20paquete%20Signature." data-wa="Hola Crux & Beta Film, me interesa el paquete Signature ({modo})." data-track="plan-signature">Quiero el Signature</a>
+          </article>
+
+          <article class="plan" aria-labelledby="plan-cinema">
+            <h3 class="plan__name" id="plan-cinema">Cinema</h3>
+            <p class="plan__for">Campaña completa con spot comercial para anunciarte.</p>
+            <p class="plan__price"><span class="plan__amount" data-unico="29,900" data-mensual="25,400">$29,900</span> <span class="plan__unit" data-unico="MXN + IVA" data-mensual="MXN + IVA al mes">MXN + IVA</span></p>
+            <ul class="plan__list">
+              <li>Hasta 2 días de producción</li>
+              <li>1 spot comercial de 30 a 60 segundos con dirección creativa</li>
+              <li>3 versiones cortas del spot para anuncios: 6, 15 y 30 segundos</li>
+              <li>50 fotografías editadas</li>
+              <li>10 reels verticales</li>
+              <li>1 video de marca de 60 a 90 segundos</li>
+              <li>Entrega en 10 a 15 días hábiles</li>
+            </ul>
+            <a class="btn btn--line plan__cta" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20me%20interesa%20el%20paquete%20Cinema." data-wa="Hola Crux & Beta Film, me interesa el paquete Cinema ({modo})." data-track="plan-cinema">Quiero el Cinema</a>
+          </article>
+        </div>
+
+        <p class="plans__mensual-note" data-show-mode="mensual" hidden>Plan mensual: recibes el mismo paquete cada mes con 15% de descuento. Mínimo 3 meses; el pago es mensual por adelantado.</p>
+
+        <div class="plans__foot">
+          <div class="single">
+            <h3 class="single__title">¿Solo necesitas una pieza?</h3>
+            <table class="single__table">
+              <caption class="sr-only">Precios de piezas sueltas, en pesos más IVA</caption>
+              <tbody>
+                <tr><th scope="row">Reel vertical con edición y color</th><td>$2,900</td></tr>
+                <tr><th scope="row">Sesión de fotografía, hasta 15 fotos editadas</th><td>$5,900</td></tr>
+                <tr><th scope="row">Video de marca de 60 a 90 segundos</th><td>$11,900</td></tr>
+                <tr><th scope="row">Spot comercial con guion, de 30 a 60 segundos</th><td>desde $19,900</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="terms">
+            <li><strong>Apartas tu fecha con el 50% de anticipo.</strong> El resto se paga al entregar.</li>
+            <li><strong>Facturamos.</strong> Emitimos CFDI; los precios son en pesos más IVA.</li>
+            <li><strong>Cupo limitado.</strong> Tomamos un máximo de 6 producciones al mes para cuidar cada entrega.</li>
+            <li><strong>Cobertura.</strong> Monterrey y área metropolitana; otros estados con viáticos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="process section" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 class="h2" id="process-title">Cómo trabajamos</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3 class="step__title">Nos escribes por WhatsApp</h3>
+            <p>Cuéntanos de tu negocio y qué quieres lograr. Te recomendamos el paquete adecuado y te mandamos una propuesta.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Planeamos la producción</h3>
+            <p>Definimos idea, guion, lista de tomas, locación y fecha. Con el 50% de anticipo apartamos tu día.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Grabamos</h3>
+            <p>Llegamos con cámara, luz y audio profesional. Tú te ocupas de tu negocio; nosotros, de que todo se vea increíble.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Recibes tu material</h3>
+            <p>Fotos y videos editados, con color corregido y en el formato de cada red, listos para publicar o pautar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Garantía + opiniones -->
+    <section class="trust section" aria-labelledby="trust-title">
+      <div class="wrap trust__inner">
+        <div class="guarantee">
+          <img class="guarantee__mark" src="assets/brand/simbolo-iris-blanco.svg" width="104" height="104" alt="" loading="lazy">
+          <div>
+            <h2 class="h2" id="trust-title">Garantía de satisfacción</h2>
+            <p class="lead">Antes de grabar acordamos contigo el estilo y la lista de tomas. Si al recibir tu material algo no corresponde a lo acordado, lo re-editamos sin costo, y si una toma no cumple, la repetimos.</p>
+          </div>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote">
+            <p>“Subió nuestras reservas en brunch en 3 semanas. Fotografía que parece cine.”</p>
+            <footer>Cornalina</footer>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Fotos y video highlight justo como lo queríamos. Entrega puntual, recomendado.”</p>
+            <footer>Cliente de evento social</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="faq section" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap faq__inner">
+        <h2 class="h2" id="faq-title">Preguntas frecuentes</h2>
+        <div class="faq__list">
+          <details>
+            <summary>¿Por qué no grabar solo con celular?</summary>
+            <p>El celular es práctico y sirve para el día a día. Para anuncios, lanzamientos o la imagen principal de tu marca, una cámara de cine con luz profesional da más detalle, mejor color y una calidad que tu cliente percibe aunque no sepa explicarla. Muchas marcas combinan ambos.</p>
+          </details>
+          <details>
+            <summary>¿En cuánto tiempo entregan?</summary>
+            <p>Las fotos, en 7 días hábiles. Los videos, de 7 a 10 días hábiles. El paquete Cinema, con spot comercial, de 10 a 15 días hábiles.</p>
+          </details>
+          <details>
+            <summary>¿Facturan?</summary>
+            <p>Sí, emitimos factura (CFDI). Todos los precios están en pesos mexicanos más IVA.</p>
+          </details>
+          <details>
+            <summary>¿Cómo aparto mi fecha?</summary>
+            <p>Con el 50% de anticipo. El resto se paga al entregar tu material. En el plan mensual el pago es mes a mes, por adelantado.</p>
+          </details>
+          <details>
+            <summary>¿Puedo usar el material en anuncios?</summary>
+            <p>Sí. El material es para tu marca: redes sociales, sitio web, anuncios pagados e impresos.</p>
+          </details>
+          <details>
+            <summary>¿Qué es el plan mensual?</summary>
+            <p>Es el mismo paquete cada mes, con 15% de descuento y un mínimo de 3 meses. Sirve para mantener tus redes con contenido nuevo sin tener que cotizar cada vez.</p>
+          </details>
+          <details>
+            <summary>¿Trabajan fuera de Monterrey?</summary>
+            <p>Cubrimos Monterrey y su área metropolitana. Viajamos a otros estados con viáticos; cotízalo por WhatsApp.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si algo no me gusta?</summary>
+            <p>Aplica nuestra garantía: re-editamos sin costo lo que no corresponda a lo acordado y, si una toma no cumple, la repetimos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cotizador -->
+    <section class="quote-form section" id="cotizar" aria-labelledby="qf-title">
+      <div class="wrap qf__inner">
+        <div class="qf__copy">
+          <h2 class="h2" id="qf-title">Cuéntanos de tu proyecto</h2>
+          <p class="lead">Elige lo que necesitas y te llevamos a WhatsApp con tu mensaje listo para enviar.</p>
+          <p class="qf__cupo"><span class="rec-dot" aria-hidden="true"></span><span>Agenda de <span data-mes>este mes</span>: máximo 6 producciones.</span></p>
+          <p class="qf__direct">O escríbenos directo al <a href="https://wa.me/528116371072" data-wa="Hola Crux & Beta Film, quiero cotizar un proyecto." data-track="directo">81 1637 1072</a>.</p>
+        </div>
+        <form class="qf" id="qf" novalidate>
+          <fieldset class="qf__group">
+            <legend>¿Qué necesitas?</legend>
+            <div class="qf__chips">
+              <label class="pick"><input type="checkbox" name="necesito" value="reels para redes"><span>Reels para redes</span></label>
+              <label class="pick"><input type="checkbox" name="necesito" value="un spot comercial"><span>Spot comercial</span></label>
+              <label class="pick"><input type="checkbox" name="necesito" value="fotografía de producto"><span>Fotografía</span></label>
+              <label class="pick"><input type="checkbox" name="necesito" value="video corporativo"><span>Video corporativo</span></label>
+              <label class="pick"><input type="checkbox" name="necesito" value="un plan mensual de contenido"><span>Plan mensual</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="qf__group">
+            <legend>¿Para cuándo?</legend>
+            <div class="qf__chips">
+              <label class="pick"><input type="radio" name="cuando" value="lo antes posible"><span>Lo antes posible</span></label>
+              <label class="pick"><input type="radio" name="cuando" value="el próximo mes"><span>Próximo mes</span></label>
+              <label class="pick"><input type="radio" name="cuando" value="aún no tengo fecha, estoy cotizando"><span>Solo estoy cotizando</span></label>
+            </div>
+          </fieldset>
+          <div class="qf__fields">
+            <label class="field">
+              <span>Tu nombre</span>
+              <input type="text" name="nombre" autocomplete="name" placeholder="Ej. Mariana">
+            </label>
+            <label class="field">
+              <span>Tu negocio o giro</span>
+              <input type="text" name="negocio" autocomplete="organization" placeholder="Ej. cafetería en San Pedro">
+            </label>
+          </div>
+          <button class="btn btn--rec qf__submit" type="submit">
+            <svg class="btn__icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+            Enviar por WhatsApp
+          </button>
+          <p class="qf__hint" id="qf-hint" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <img class="foot__logo" src="assets/brand/logo-horizontal-blanco.svg" alt="Crux &amp; Beta Film" width="300" height="32" loading="lazy">
+      <p class="foot__tag">Productora audiovisual en Monterrey.</p>
+      <ul class="foot__links">
+        <li><a href="https://wa.me/528116371072" data-wa="Hola Crux & Beta Film, quiero cotizar un proyecto." data-track="footer">WhatsApp 81 1637 1072</a></li>
+        <li><a href="https://www.instagram.com/crux.betafilm/" target="_blank" rel="noopener">Instagram @crux.betafilm</a></li>
+        <li>Monterrey y área metropolitana</li>
+      </ul>
+      <p class="foot__legal">© <span data-year>2026</span> Crux &amp; Beta Film. Precios en MXN más IVA, sujetos a cambio sin previo aviso.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/528116371072?text=Hola%20Crux%20%26%20Beta%20Film%2C%20quiero%20cotizar%20un%20proyecto." data-wa="Hola Crux & Beta Film, quiero cotizar un proyecto." data-track="flotante" aria-label="Escríbenos por WhatsApp">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wa"/></svg>
+  </a>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Fotografía ampliada">
+    <img class="lightbox__img" alt="">
+    <p class="lightbox__cap"></p>
+    <button class="lightbox__btn lightbox__close" type="button" aria-label="Cerrar">×</button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Foto anterior">‹</button>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Foto siguiente">›</button>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  </svg>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

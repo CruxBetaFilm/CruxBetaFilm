@@ -1,2 +1,34 @@
-# CruxBetaFilm
-Productions
+# Crux & Beta Film — sitio web
+
+Productora audiovisual en Monterrey. Sitio estático para GitHub Pages: sin dependencias ni pasos de compilación.
+
+## Estructura
+
+```
+index.html              Página completa (textos, paquetes, preguntas)
+assets/css/main.css     Estilos y paleta de marca
+assets/js/main.js       Interacciones, WhatsApp y píxel de Meta
+assets/fonts/           Archivo (variable, licencia OFL)
+assets/img/hero/        Foto principal y comparador LOG / final
+assets/img/trabajo/     Portafolio optimizado en WebP (640 px y 1600 px)
+assets/brand/           Favicon, íconos e imagen para compartir en redes
+marca/                  Logos en SVG y PNG para cualquier uso
+img/producto/           Fotos originales (la página ya no las carga)
+```
+
+## Cambios frecuentes
+
+**Precios.** En `index.html`, cada paquete tiene su precio en `data-unico` (proyecto único) y `data-mensual` (plan mensual). Cambia los dos y el texto visible. Actualiza también los precios del bloque `application/ld+json` del encabezado.
+
+**Bono de lanzamiento.** Busca `data-promo-hasta="2027-01-31"`. El aviso se oculta solo al pasar esa fecha. Para otra promoción, cambia la fecha y el texto. Para quitarlo, borra ese párrafo.
+
+**Píxel de Meta.** En `assets/js/main.js`, pega el ID del píxel en `metaPixelId`. A partir de ahí se registran `PageView`, `Contact` (clic en cualquier botón de WhatsApp) y `Lead` (cotizador enviado).
+
+**WhatsApp.** El número está en `assets/js/main.js` (`whatsapp`) y en los `href` de `index.html`. Cada botón lleva su mensaje en `data-wa`.
+
+**Portafolio.** Exporta la foto en WebP a 640 px y 1600 px de ancho y guárdala en `assets/img/trabajo/` con un nombre sin espacios. Copia una línea `<li class="work__item">` en `index.html` y cambia rutas y descripción. `data-cat` acepta `gastronomia` o `producto`.
+
+## Marca
+
+- **Colores:** negro sala `#000000`, grafito `#141414`, gris LOG `#9A9A94`, blanco pantalla `#F2F2F2` y rojo REC `#E5251C`. El rojo se usa solo en botones y avisos de cupo.
+- **Tipografía:** Archivo. Titulares en ancho expandido (125) y peso 700. Texto en ancho normal y peso 400.
