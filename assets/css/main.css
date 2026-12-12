@@ -348,7 +348,8 @@ button { font: inherit; color: inherit; }
 .promo__mark { flex: none; width: 12px; height: 12px; margin-top: 7px; border-radius: 2.5px; background: var(--rec); }
 
 .plans__grid { margin-top: 32px; display: grid; gap: 16px; align-items: stretch; }
-@media (max-width: 999px) { .plan--featured { order: -1; margin-top: 10px; } }
+/* En celular y tablet van en el mismo orden que en computadora, de menor a mayor; el margen deja lugar a la etiqueta "Más elegido" */
+@media (max-width: 999px) { .plan--featured { margin-top: 10px; } }
 @media (min-width: 1000px) { .plans__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
 .plan { position: relative; display: flex; flex-direction: column; padding: 28px 24px 24px; border: 1px solid var(--linea); border-radius: 8px; background: var(--negro); }
 .plan--featured { border-color: var(--blanco); }
