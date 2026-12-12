@@ -2,6 +2,8 @@
 
 Productora audiovisual en Monterrey. Sitio estático para GitHub Pages: sin dependencias ni pasos de compilación.
 
+Se publica en **https://cruxbetafilm.com** (dominio registrado en Cloudflare, con los registros DNS apuntando a GitHub Pages). El archivo `CNAME` de la raíz conecta el dominio: no lo borres. La dirección anterior, cruxbetafilm.github.io/CruxBetaFilm, redirige sola al dominio.
+
 ## Estructura
 
 ```
