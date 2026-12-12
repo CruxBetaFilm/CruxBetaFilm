@@ -60,7 +60,8 @@
         <img src="assets/brand/logo-horizontal-blanco.svg" alt="Crux &amp; Beta Film" width="300" height="32">
       </a>
       <nav class="top__nav" aria-label="Secciones">
-        <a href="#trabajo">Trabajo</a>
+        <a href="#video">Video</a>
+        <a href="#trabajo">Fotos</a>
         <a href="#paquetes">Paquetes</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
@@ -197,11 +198,65 @@
       </div>
     </section>
 
+    <!-- Video -->
+    <section class="videos section" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <h2 class="h2" id="video-title">Video reciente</h2>
+        <p class="lead videos__lead">Reels, spots y videos de marca grabados en 4K y corregidos en color. Toca uno para verlo con sonido.</p>
+        <div class="reels" tabindex="0" aria-label="Videos verticales; desliza para ver más">
+            <figure class="clip">
+              <div class="clip__frame">
+                <video src="assets/video/demo-reel.mp4" poster="assets/video/demo-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="demo-reel"></video>
+                <button class="clip__play" type="button" aria-label="Reproducir: Demo reel"><span class="clip__icon" aria-hidden="true"></span></button>
+              </div>
+              <figcaption><strong>Demo reel</strong><span>Lo mejor de nuestro trabajo en 15 segundos</span></figcaption>
+            </figure>
+            <figure class="clip">
+              <div class="clip__frame">
+                <video src="assets/video/restaurante-reel.mp4" poster="assets/video/restaurante-reel.webp" width="720" height="1280" preload="none" playsinline controls data-clip="restaurante-reel"></video>
+                <button class="clip__play" type="button" aria-label="Reproducir: Reel para restaurante"><span class="clip__icon" aria-hidden="true"></span></button>
+              </div>
+              <figcaption><strong>Reel para restaurante</strong><span>Talento, comida y antojo para redes</span></figcaption>
+            </figure>
+            <figure class="clip">
+              <div class="clip__frame">
+                <video src="assets/video/quesos-spot.mp4" poster="assets/video/quesos-spot.webp" width="720" height="1280" preload="none" playsinline controls data-clip="quesos-spot"></video>
+                <button class="clip__play" type="button" aria-label="Reproducir: Spot de producto"><span class="clip__icon" aria-hidden="true"></span></button>
+              </div>
+              <figcaption><strong>Spot de producto</strong><span>Marca de quesos con luz de estudio y gráficos</span></figcaption>
+            </figure>
+            <figure class="clip">
+              <div class="clip__frame">
+                <video src="assets/video/saison.mp4" poster="assets/video/saison.webp" width="720" height="1280" preload="none" playsinline controls data-clip="saison"></video>
+                <button class="clip__play" type="button" aria-label="Reproducir: Saison Collection"><span class="clip__icon" aria-hidden="true"></span></button>
+              </div>
+              <figcaption><strong>Saison Collection</strong><span>Video de marca para tienda de decoración</span></figcaption>
+            </figure>
+        </div>
+        <div class="wides">
+            <figure class="clip clip--wide">
+              <div class="clip__frame">
+                <video src="assets/video/frontenis-alpino.mp4" poster="assets/video/frontenis-alpino.webp" width="1280" height="720" preload="none" playsinline controls data-clip="frontenis-alpino"></video>
+                <button class="clip__play" type="button" aria-label="Reproducir: Frontenis 2026 en Alpino Chipinque"><span class="clip__icon" aria-hidden="true"></span></button>
+              </div>
+              <figcaption><strong>Frontenis 2026 en Alpino Chipinque</strong><span>Cobertura de torneo grabada en 4K a 60 cuadros</span></figcaption>
+            </figure>
+            <figure class="clip clip--wide">
+              <div class="clip__frame">
+                <video src="assets/video/pasteleria-geronimo.mp4" poster="assets/video/pasteleria-geronimo.webp" width="1280" height="720" preload="none" playsinline controls data-clip="pasteleria-geronimo"></video>
+                <button class="clip__play" type="button" aria-label="Reproducir: La Pastelería de Gerónimo"><span class="clip__icon" aria-hidden="true"></span></button>
+              </div>
+              <figcaption><strong>La Pastelería de Gerónimo</strong><span>Video de marca con el fundador</span></figcaption>
+            </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Portafolio -->
     <section class="work section" id="trabajo" aria-labelledby="work-title">
       <div class="wrap">
         <div class="work__head">
-          <h2 class="h2" id="work-title">Trabajo reciente</h2>
+          <h2 class="h2" id="work-title">Fotografía reciente</h2>
           <div class="chips" role="group" aria-label="Filtrar trabajo">
             <button class="chip" type="button" aria-pressed="true" data-filter="todo">Todo</button>
             <button class="chip" type="button" aria-pressed="false" data-filter="gastronomia">Gastronomía</button>
@@ -235,7 +290,7 @@
           <li class="work__item" data-cat="gastronomia"><button class="work__btn" type="button" data-full="assets/img/trabajo/pastel-rebanadas-1600.webp" aria-label="Ampliar: Rebanadas de pastel en primer plano"><img src="assets/img/trabajo/pastel-rebanadas-640.webp" width="640" height="800" alt="Rebanadas de pastel en primer plano" loading="lazy" decoding="async"></button></li>
         </ul>
         <button class="btn btn--line work__toggle" type="button" data-work-more hidden>Ver más trabajo</button>
-        <p class="work__more">¿Quieres ver video en movimiento? Mira nuestros reels en Instagram: <a href="https://www.instagram.com/crux.betafilm/" target="_blank" rel="noopener">@crux.betafilm</a></p>
+        <p class="work__more">Más reels y fotos en Instagram: <a href="https://www.instagram.com/crux.betafilm/" target="_blank" rel="noopener">@crux.betafilm</a></p>
       </div>
     </section>
 

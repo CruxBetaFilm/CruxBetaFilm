@@ -179,6 +179,24 @@
     lb.addEventListener('close', function () { lbImg.removeAttribute('src'); });
   }
 
+  /* ---------- Videos: un toque reproduce con sonido; solo suena uno a la vez ---------- */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip'));
+  clips.forEach(function (fig) {
+    var v = fig.querySelector('video'), btn = fig.querySelector('.clip__play'), visto = false;
+    if (!v || !btn) return;
+    v.removeAttribute('controls');
+    btn.addEventListener('click', function () {
+      v.setAttribute('controls', '');
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    });
+    v.addEventListener('play', function () {
+      fig.classList.add('is-playing');
+      clips.forEach(function (otro) { var ov = otro.querySelector('video'); if (ov && ov !== v && !ov.paused) ov.pause(); });
+      if (!visto) { visto = true; track('ViewContent', { content_name: 'video-' + v.getAttribute('data-clip') }); }
+    });
+  });
+
   /* ---------- Cotizador: arma el mensaje y abre WhatsApp ---------- */
   var form = document.getElementById('qf');
   if (form) {
