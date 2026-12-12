@@ -45,10 +45,12 @@ Para rehacer los videos: tomas de 2 a 5 segundos, unidas con fundidos de medio s
 
 El botón flotante de WhatsApp se oculta mientras se ven los botones de la portada, para no tapar el video ni el texto, y aparece al bajar.
 
-**Fondo de la página (la sala).** Detrás de todo el contenido hay una capa fija que convierte el negro en una sala de cine: el haz del proyector entra desde arriba a la derecha y cae en diagonal, con polvo flotando, y encima va un grano de película muy fino. La luz es blanca neutra, como el resto de la marca; nunca de color. Está en un solo `<canvas class="sala__lienzo">` que `main.js` dibuja a baja resolución 12 veces por segundo. Se queda quieto mientras haces scroll, no se dibuja mientras la portada cubre la pantalla y queda como imagen fija si la persona pidió menos movimiento o el equipo tiene poca memoria.
+**Fondo de la página (la sala) y flare.** Detrás de todo el contenido hay una capa fija que convierte el negro en una sala de cine: una luz cálida entra desde arriba, con rayos que atraviesan una neblina y polvo flotando fuera de foco, sobre un grano fino de 35 mm. Delante del contenido (debajo del encabezado) va el flare que deja esa luz en el lente: una veta horizontal fina y una cadena de reflejos que cruza la pantalla por el centro. Al bajar por la página, la luz se desliza de derecha a izquierda, el haz se inclina hacia el centro y el flare cambia de ángulo, como si la cámara se moviera.
 
-- Intensidad: en `main.css`, `--sala-luz` (haz y polvo, de 0 a 1) y `--sala-grano` (grano, de 0 a 1).
-- Posición, inclinación y apertura del haz y cantidad de polvo: función `geometria()` en `main.js`.
+- La luz y el flare se mueven con el scroll en la GPU (`ScrollTimeline`); en navegadores sin esa función se mueven igual, con JavaScript. La neblina, el polvo y el grano se redibujan 12 veces por segundo solo cuando la página está quieta. Nada se dibuja mientras la portada cubre la pantalla, y queda como imagen fija si la persona pidió menos movimiento o el equipo tiene poca memoria.
+- El cálido es de tungsteno (ámbar y blanco cálido), no amarillo, para no parecerse a otras marcas del estudio.
+- Intensidad: en `main.css`, `--sala-luz` (luz y polvo), `--sala-flare` (reflejos y veta) y `--sala-grano` (grano), de 0 a 1.
+- Recorrido de la luz, inclinación del haz y reflejos (lugar, tamaño, color y forma): funciones `fuente()` e `inclinacion()` y lista `REFLEJOS` en `main.js`.
 - La sala se ve a través de los fondos negros y de los grafito, que son translúcidos (`--grafito-velo`). Si agregas una sección con fondo grafito, usa `--grafito-velo` en lugar de `--grafito` para que no tape la luz. Las tarjetas sí van opacas.
 
 **Reel principal.** El botón “Ver reel” de la portada (`data-reel`) y el reel destacado de la sección de video usan `assets/video/demo-reel.mp4`. Si cambias el reel, actualiza la duración en el botón (“Ver reel · 15 s”) y en la ficha de créditos (Formato).
@@ -73,7 +75,7 @@ La página está pensada para verse fluida en pantallas de 120 Hz. Para no perde
 
 - Anima solo `transform` y `opacity`. El comparador se mueve con `transform`; el código de tiempo del visor de la portada es una tira de números en CSS, sin JavaScript; el fondo del encabezado aparece cambiando solo su opacidad.
 - No pongas capas con desenfoque ni sombras que cambien encima del video de portada: se redibujarían en cada cuadro.
-- El fondo animado (la sala) es un solo canvas pequeño; no le agregues animaciones CSS ni capas de pantalla completa encima.
+- La luz del fondo y el flare ya están medidos para no trabar el scroll: el canvas de la luz solo se desplaza (no gira) y es pequeño. No le agregues capas de pantalla completa que se muevan ni animaciones CSS continuas.
 - No uses `backdrop-filter` (desenfoque) en el encabezado fijo: obliga a redibujar en cada cuadro del scroll.
 - El video de portada, el código de tiempo y el punto rojo se pausan solos cuando no están a la vista (clase `is-paused`).
 - Si cambias `main.css` o `main.js`, sube el número `?v=` con el que los carga `index.html`, para que nadie vea la versión anterior guardada en caché.

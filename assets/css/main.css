@@ -25,8 +25,9 @@
   --margen: clamp(20px, 5vw, 48px);
   --top-h: 64px;
   --grafito-velo: rgba(255, 255, 255, .078);   /* el grafito hecho de luz: deja ver la sala detrás */
-  --sala-luz: 1;                               /* intensidad del haz (0 a 1) */
-  --sala-grano: .32;                           /* intensidad del grano (0 a 1) */
+  --sala-luz: 1;                               /* intensidad de la luz cálida (0 a 1) */
+  --sala-flare: 1;                             /* intensidad del flare (0 a 1) */
+  --sala-grano: 1;                             /* intensidad del grano de 35 mm (0 a 1) */
   --seccion: clamp(72px, 10vw, 128px);
   --display: "Archivo", "Arial Black", system-ui, sans-serif;
   --texto: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -82,16 +83,24 @@ button { font: inherit; color: inherit; }
 .btn--line:hover { border-color: var(--blanco); background: #1c1c1c; }
 .btn--small { min-height: 42px; padding: 0 16px; font-size: 1rem; }
 
-/* ---------- Sala: haz del proyector, polvo y grano de película ---------- */
-/* Un solo canvas fijo detrás de todo el contenido (z-index -1), dibujado a baja resolución y agrandado por
-   la GPU. Se ve en los fondos negros y en los grafito, que son translúcidos (--grafito-velo). El dibujo lo
-   hace main.js 12 veces por segundo, como la película; se queda quieto mientras haces scroll y se oculta
-   mientras la portada cubre la pantalla. */
-.sala { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; opacity: 0; transition: opacity 1.6s ease; }
-/* La luz sube despacio al encenderse, como el proyector al empezar la función */
-.sala.is-on { opacity: 1; }
-.sala.is-oculta { visibility: hidden; }
-.sala__lienzo { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; }
+/* ---------- Sala: luz cálida, flare de cine y grano de 35 mm ---------- */
+/* Detrás del contenido (z-index -1): la luz con rayos, neblina y polvo, en un canvas de baja resolución
+   que la GPU agranda, y el grano en otro. Se ven en los fondos negros y en los grafito, que son
+   translúcidos (--grafito-velo). Delante del contenido, debajo del encabezado: el flare (los reflejos del
+   lente). La luz y el flare se mueven con el scroll en la GPU (ScrollTimeline); la neblina, el polvo y el
+   grano cambian 12 veces por segundo cuando la página está quieta. Todo se oculta mientras la portada
+   cubre la pantalla. Ver main.js. */
+.sala, .destello { position: fixed; inset: 0; pointer-events: none; overflow: hidden; contain: strict; opacity: 0; transition: opacity 1.6s ease; }
+.sala { z-index: -1; }
+.destello { z-index: 35; }
+/* La luz sube despacio la primera vez que aparece, como al empezar la función */
+.sala.is-on, .destello.is-on { opacity: 1; }
+.sala.is-oculta, .destello.is-oculta { visibility: hidden; }
+.sala__haz { position: absolute; left: 0; top: 0; will-change: transform; }
+.sala__grano { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; }
+.destello > i { position: absolute; left: 0; top: 0; will-change: transform; }
+.destello__fantasma { border-radius: 50%; }
+.destello__fantasma--hex { border-radius: 0; clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%); }
 
 /* ---------- Encabezado ---------- */
 .top { position: sticky; top: 0; z-index: 40; isolation: isolate; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
