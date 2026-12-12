@@ -161,6 +161,220 @@
     if (f) f.classList.remove('is-oculto');
   }
 
+  /* ---------- Sala: haz del proyector, polvo y grano de película ---------- */
+  // La página es una sala oscura: la luz entra desde arriba a la derecha, como el proyector detrás del
+  // público, y cae en diagonal con polvo flotando; encima, grano de película. Todo se pinta en un solo
+  // canvas de baja resolución (la GPU lo agranda) 12 veces por segundo, como la película. Mientras haces
+  // scroll el cuadro se queda quieto, y mientras la portada cubre la pantalla, la sala no se dibuja.
+  var sala = document.querySelector('.sala');
+  var lienzo = sala && sala.querySelector('.sala__lienzo');
+  if (lienzo && lienzo.getContext) {
+    var lx = lienzo.getContext('2d');
+    var estilo = getComputedStyle(document.documentElement);
+    var luzAlfa = parseFloat(estilo.getPropertyValue('--sala-luz')) || 1;
+    var granoAlfa = parseFloat(estilo.getPropertyValue('--sala-grano')) || .32;
+    var bajoConsumo = navigator.deviceMemory && navigator.deviceMemory <= 2;
+    var quieta = reduceMotion || bajoConsumo;       // un solo cuadro, sin movimiento
+    var heroCubre = !!hero;                         // al cargar, la portada tapa la sala
+    var haz = document.createElement('canvas');     // el haz se dibuja una vez y se reutiliza
+    var mota = document.createElement('canvas');    // una mota de polvo, para estamparla
+    var tiles = [], motas = [];
+    var W = 0, H = 0, escala = 1, fx = 0, fy = 0, montada = '', timer = 0, cuadro = 0, ultimoScroll = 0;
+    var t0 = performance.now();
+
+    // De dónde nace la luz (fracción de la pantalla), cuántos grados se inclina desde la vertical hacia la
+    // izquierda, qué tan abierta es (medio ángulo), hasta dónde llega (veces el alto) y cuánto polvo hay
+    function geometria() {
+      var v = innerWidth < innerHeight;
+      return { fx: v ? .9 : .74, fy: v ? -.07 : -.16, eje: v ? 17 : 22, abre: v ? 15 : 13, largo: v ? 1.15 : 1.35, motas: bajoConsumo ? 8 : (v ? 18 : 30) };
+    }
+
+    // Haz: cono de luz con bordes suaves y rayos tenues que se apaga con la distancia.
+    // Cubre de -12% a 112% del ancho para que el vaivén nunca muestre su orilla.
+    function dibujarHaz(g) {
+      var k = 1 / 3, cw = Math.max(2, Math.round(W * 1.24 * k)), ch = Math.max(2, Math.round(H * k));
+      haz.width = cw;
+      haz.height = ch;
+      var c = haz.getContext('2d');
+      if (!c.createConicGradient) return;
+      var px = (fx + W * .12) * k, py = fy * k;
+      var eje = (90 + g.eje) * Math.PI / 180;      // en el canvas 0 apunta a la derecha y 90° hacia abajo
+      var abre = g.abre * Math.PI / 180;
+      var cono = c.createConicGradient(eje - abre * 2, px, py);
+      for (var i = 0; i <= 48; i++) {
+        var u = i / 24 - 1;                           // -1 a 1 a lo ancho del haz
+        var borde = Math.min(1, Math.max(0, (.92 - Math.abs(u)) / .5));
+        borde = borde * borde * (3 - 2 * borde);
+        var rayos = 1 + .1 * Math.sin(u * 9.4 + 1.3) + .05 * Math.sin(u * 23 + .4);
+        cono.addColorStop((u + 1) * abre * 2 / (Math.PI * 2), 'rgba(242,242,242,' + (.17 * borde * rayos).toFixed(4) + ')');
+      }
+      cono.addColorStop(Math.min(1, abre * 4 / (Math.PI * 2) + .001), 'rgba(242,242,242,0)');
+      cono.addColorStop(1, 'rgba(242,242,242,0)');
+      c.fillStyle = cono;
+      c.fillRect(0, 0, cw, ch);
+      c.globalCompositeOperation = 'destination-in';
+      var lejos = c.createRadialGradient(px, py, 0, px, py, ch * g.largo);
+      lejos.addColorStop(0, 'rgba(0,0,0,1)');
+      lejos.addColorStop(.25, 'rgba(0,0,0,.88)');
+      lejos.addColorStop(.5, 'rgba(0,0,0,.5)');
+      lejos.addColorStop(.78, 'rgba(0,0,0,.16)');
+      lejos.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = lejos;
+      c.fillRect(0, 0, cw, ch);
+      c.globalCompositeOperation = 'source-over';
+      var bx = px - Math.tan(g.eje * Math.PI / 180) * -py;   // brillo tenue donde la luz entra por arriba
+      var brillo = c.createRadialGradient(bx, 0, 0, bx, 0, ch * .3);
+      brillo.addColorStop(0, 'rgba(242,242,242,.05)');
+      brillo.addColorStop(1, 'rgba(242,242,242,0)');
+      c.fillStyle = brillo;
+      c.fillRect(0, 0, cw, ch);
+    }
+
+    function crearMota() {
+      mota.width = mota.height = 32;
+      var c = mota.getContext('2d'), g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, 'rgba(242,242,242,1)');
+      g.addColorStop(.38, 'rgba(242,242,242,.4)');
+      g.addColorStop(.7, 'rgba(242,242,242,0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 32, 32);
+    }
+
+    // Polvo dentro del haz: sube despacio y entra y sale de la luz
+    function crearPolvo(g) {
+      motas = [];
+      var intentos = 0;
+      while (motas.length < g.motas && intentos++ < 400) {
+        var t = .1 + Math.pow(Math.random(), 1.3) * .72;     // más polvo cerca de la luz
+        var dist = t * H * g.largo;
+        var ang = (g.eje + (Math.random() * 2 - 1) * g.abre * .7) * Math.PI / 180;
+        var x = fx - Math.sin(ang) * dist, y = fy + Math.cos(ang) * dist;
+        if (y < 12 || y > H - 12 || x < 0 || x > W) continue;
+        var cerca = Math.random() < .4;                      // algunas pasan cerca de la cámara: más grandes y suaves
+        var dur = (cerca ? 13 : 19) + Math.random() * 13;
+        motas.push({
+          x: x, y: y, dur: dur, fase: Math.random() * dur,
+          s: cerca ? 3.5 + Math.random() * 4 : 1.4 + Math.random() * 1.8,
+          dx: (Math.random() * 2 - 1) * (cerca ? 70 : 34),
+          dy: -(18 + Math.random() * (cerca ? 100 : 56)),
+          a: (cerca ? .46 : .85) * (1 - t * .6)
+        });
+      }
+    }
+
+    // Grano: 4 cuadros de ruido de 128 px que se repiten en mosaico con un desfase distinto cada vez
+    function crearGrano() {
+      for (var n = 0; n < 4; n++) {
+        var t = document.createElement('canvas');
+        t.width = t.height = 128;
+        var tc = t.getContext('2d');
+        var img = tc.createImageData(128, 128), d = img.data;
+        for (var p = 0; p < d.length; p += 4) {
+          d[p] = d[p + 1] = d[p + 2] = 242;
+          d[p + 3] = Math.pow(Math.random(), 6) * 100;   // la mayoría casi invisibles, pocos puntos claros
+        }
+        tc.putImageData(img, 0, 0);
+        tiles.push(lx.createPattern(t, 'repeat'));
+      }
+    }
+
+    function pintarSala(ahora) {
+      var t = (ahora - t0) / 1000, k = 1 / escala;
+      lx.setTransform(1, 0, 0, 1, 0, 0);
+      lx.globalAlpha = 1;
+      lx.clearRect(0, 0, lienzo.width, lienzo.height);
+      // el haz se mece muy despacio y respira como la lámpara del proyector
+      var giro = Math.sin(t * Math.PI * 2 / 52) * 1.4 * Math.PI / 180;
+      var respira = 1 - .06 * (1 - Math.cos(t * Math.PI * 2 / 11)) - .025 * (1 - Math.cos(t * Math.PI * 2 / 4.3));
+      lx.setTransform(k, 0, 0, k, 0, 0);
+      lx.translate(fx, fy);
+      lx.rotate(giro);
+      lx.translate(-fx, -fy);
+      lx.globalAlpha = luzAlfa * respira;
+      lx.drawImage(haz, -W * .12, 0, W * 1.24, H);
+      lx.setTransform(k, 0, 0, k, 0, 0);
+      for (var i = 0; i < motas.length; i++) {
+        var m = motas[i], p = ((t + m.fase) % m.dur) / m.dur;
+        var env = p < .2 ? p / .2 : (p > .8 ? (1 - p) / .2 : 1);
+        lx.globalAlpha = luzAlfa * m.a * env;
+        lx.drawImage(mota, m.x + m.dx * p - m.s / 2, m.y + m.dy * p - m.s / 2, m.s, m.s);
+      }
+      if (tiles.length) {
+        var ox = (Math.random() * 128) | 0, oy = (Math.random() * 128) | 0;
+        lx.setTransform(1, 0, 0, 1, -ox, -oy);
+        lx.globalAlpha = granoAlfa;
+        lx.fillStyle = tiles[cuadro = (cuadro + 1) % tiles.length];
+        lx.fillRect(ox, oy, lienzo.width, lienzo.height);
+      }
+      lx.setTransform(1, 0, 0, 1, 0, 0);
+      lx.globalAlpha = 1;
+    }
+
+    function correr() {
+      timer = setTimeout(correr, 83);
+      if (performance.now() - ultimoScroll > 160) pintarSala(performance.now());   // quieta mientras haces scroll
+    }
+
+    function actualizarSala() {
+      var activa = !document.hidden && !heroCubre;
+      sala.classList.toggle('is-oculta', heroCubre);
+      if (!heroCubre) sala.classList.add('is-on');      // la luz sube la primera vez que se ve
+      if (activa && !quieta && !timer) correr();
+      if (!activa && timer) { clearTimeout(timer); timer = 0; }
+    }
+
+    function montarSala() {
+      // solo se rehace si cambia el ancho o la orientación (no con la barra del navegador del celular)
+      var clave = innerWidth + (innerWidth < innerHeight ? 'v' : 'h');
+      if (clave === montada) return;
+      montada = clave;
+      W = lienzo.clientWidth;
+      H = lienzo.clientHeight;
+      escala = W > 1000 ? 1.5 : (W > 600 ? 1.25 : 1);   // tamaño del grano en px CSS
+      lienzo.width = Math.max(1, Math.round(W / escala));
+      lienzo.height = Math.max(1, Math.round(H / escala));
+      var g = geometria();
+      fx = g.fx * W;
+      fy = g.fy * H;
+      dibujarHaz(g);
+      crearPolvo(g);
+      pintarSala(t0 + 30000);
+    }
+
+    function iniciarSala() {
+      crearMota();
+      crearGrano();
+      montarSala();
+      actualizarSala();
+      var espera = 0;
+      window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(montarSala, 200); });
+      window.addEventListener('scroll', function () { ultimoScroll = performance.now(); }, { passive: true });
+      document.addEventListener('visibilitychange', actualizarSala);
+    }
+
+    // Mientras la portada cubre toda la pantalla, la sala no se ve: no se dibuja
+    if (hero && 'IntersectionObserver' in window) {
+      var umbrales = [];
+      for (var u = 0; u <= 20; u++) umbrales.push(u / 20);
+      new IntersectionObserver(function (en) {
+        var r = en[0].intersectionRect;
+        var alto = en[0].rootBounds ? en[0].rootBounds.height : innerHeight;
+        heroCubre = en[0].isIntersecting && r.top <= 1 && r.bottom >= alto - 1;
+        if (montada) actualizarSala();
+      }, { threshold: umbrales }).observe(hero);
+    } else {
+      heroCubre = false;
+    }
+
+    // Se prepara cuando la página ya cargó: al abrir, la portada la tapa y no hace falta antes
+    var prepararSala = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(iniciarSala, { timeout: 1500 });
+      else setTimeout(iniciarSala, 200);
+    };
+    if (document.readyState === 'complete') prepararSala();
+    else window.addEventListener('load', prepararSala, { once: true });
+  }
+
   /* ---------- Comparador LOG / final ---------- */
   document.querySelectorAll('.compare').forEach(function (fig) {
     var r = fig.querySelector('.compare__range');

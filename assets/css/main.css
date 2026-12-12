@@ -24,6 +24,9 @@
   --ancho: 1200px;
   --margen: clamp(20px, 5vw, 48px);
   --top-h: 64px;
+  --grafito-velo: rgba(255, 255, 255, .078);   /* el grafito hecho de luz: deja ver la sala detrás */
+  --sala-luz: 1;                               /* intensidad del haz (0 a 1) */
+  --sala-grano: .32;                           /* intensidad del grano (0 a 1) */
   --seccion: clamp(72px, 10vw, 128px);
   --display: "Archivo", "Arial Black", system-ui, sans-serif;
   --texto: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -78,6 +81,17 @@ button { font: inherit; color: inherit; }
 .btn--line { color: var(--blanco); border-color: #4a4a4a; }
 .btn--line:hover { border-color: var(--blanco); background: #1c1c1c; }
 .btn--small { min-height: 42px; padding: 0 16px; font-size: 1rem; }
+
+/* ---------- Sala: haz del proyector, polvo y grano de película ---------- */
+/* Un solo canvas fijo detrás de todo el contenido (z-index -1), dibujado a baja resolución y agrandado por
+   la GPU. Se ve en los fondos negros y en los grafito, que son translúcidos (--grafito-velo). El dibujo lo
+   hace main.js 12 veces por segundo, como la película; se queda quieto mientras haces scroll y se oculta
+   mientras la portada cubre la pantalla. */
+.sala { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; opacity: 0; transition: opacity 1.6s ease; }
+/* La luz sube despacio al encenderse, como el proyector al empezar la función */
+.sala.is-on { opacity: 1; }
+.sala.is-oculta { visibility: hidden; }
+.sala__lienzo { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; }
 
 /* ---------- Encabezado ---------- */
 .top { position: sticky; top: 0; z-index: 40; isolation: isolate; border-bottom: 1px solid transparent; transition: border-color .2s ease; }
@@ -234,7 +248,7 @@ button { font: inherit; color: inherit; }
 .compare figcaption { margin-top: 12px; color: var(--gris); font-size: .875rem; line-height: 1.5; max-width: 52ch; }
 
 /* ---------- Servicios ---------- */
-.services { background: var(--grafito); }
+.services { background: var(--grafito-velo); }
 .services__lead { margin-top: 14px; }
 .services__list { margin-top: 40px; display: grid; gap: 28px; }
 .service { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -312,7 +326,7 @@ button { font: inherit; color: inherit; }
 .work__more a { color: var(--blanco); }
 
 /* ---------- Paquetes ---------- */
-.plans { background: var(--grafito); }
+.plans { background: var(--grafito-velo); }
 .plans__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
 .plans__head .lead { margin-top: 14px; }
 .toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--negro); border: 1px solid var(--linea); }
@@ -381,7 +395,7 @@ button { font: inherit; color: inherit; }
 .step p { color: var(--gris); }
 
 /* ---------- Confianza ---------- */
-.trust { background: var(--grafito); }
+.trust { background: var(--grafito-velo); }
 .trust__inner { display: grid; gap: 48px; }
 .guarantee { display: grid; gap: 22px; align-items: start; }
 .guarantee__mark { width: 72px; height: 72px; }
@@ -493,6 +507,7 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .sala { transition: none; }
   .tc__s { animation: none; }
   .tc__s--s { transform: translateY(-20%); }
   .tc__s--f { transform: translateY(-33.3333%); }
