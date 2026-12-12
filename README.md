@@ -2,7 +2,15 @@
 
 Productora audiovisual en Monterrey. Sitio estático para GitHub Pages: sin dependencias ni pasos de compilación.
 
-Se publica en **https://cruxbetafilm.com** (dominio registrado en Cloudflare, con los registros DNS apuntando a GitHub Pages). El archivo `CNAME` de la raíz conecta el dominio: no lo borres. La dirección anterior, cruxbetafilm.github.io/CruxBetaFilm, redirige sola al dominio.
+Se publica en **https://cruxbetafilm.com**. El archivo `CNAME` de la raíz conecta el dominio con GitHub Pages: no lo borres. La dirección anterior, cruxbetafilm.github.io/CruxBetaFilm, redirige sola al dominio.
+
+El dominio está registrado en Cloudflare y pasa por su proxy (nube naranja), que da el certificado HTTPS:
+
+- Registros DNS: 4 A y 4 AAAA de GitHub Pages en `@` y un CNAME `www` → `cruxbetafilm.github.io`, todos en «Proxied».
+- SSL/TLS en modo **Full**. No lo cambies a «Flexible»: la página entraría en un ciclo de redirecciones.
+- «Always Use HTTPS» activado, para que http lleve a https.
+- GitHub mostrará en Settings → Pages un aviso de que no pudo revisar el DNS o emitir su certificado. Es normal con el proxy de Cloudflare y no afecta la página.
+- Cloudflare guarda en caché imágenes y videos. Si reemplazas uno con el mismo nombre y no ves el cambio, espera unos 10 minutos o purga la caché en Cloudflare (Caching → Configuration → Purge Everything).
 
 ## Estructura
 
