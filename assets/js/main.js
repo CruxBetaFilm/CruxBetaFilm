@@ -52,28 +52,113 @@
     new IntersectionObserver(function (en) { top.classList.toggle('is-scrolled', !en[0].isIntersecting); }).observe(marca);
   }
 
-  /* ---------- Monitor del hero: de LOG a color final ---------- */
-  var monitor = document.querySelector('.monitor');
-  var heroImg = monitor && monitor.querySelector('.monitor__img');
-  function graduar() {
-    if (reduceMotion) { monitor.classList.add('is-graded'); return; }
-    setTimeout(function () {
-      monitor.classList.add('is-grading');
-      setTimeout(function () { monitor.classList.add('is-graded'); }, 1800);
-    }, 650);
+  /* ---------- Portada: video de fondo a pantalla completa ---------- */
+  // Qué proyecto se ve en cada momento del video: [segundo en que entra la toma, nombre, detalle].
+  // Si cambias los videos de assets/video/portada/, actualiza aquí los segundos.
+  var CREDITOS = {
+    escritorio: [
+      [0, 'Alpino Chipinque', 'Frontenis 2026'],
+      [4.0, 'La Pastelería de Gerónimo', 'Video de marca'],
+      [6.12, 'Alpino Chipinque', 'Frontenis 2026'],
+      [10.0, 'Animación 3D', 'Producto'],
+      [12.71, 'Alpino Chipinque', 'Frontenis 2026'],
+      [16.96, 'Animación 3D', 'Escenario']
+    ],
+    movil: [
+      [0, 'Spot de producto', 'Marca de quesos'],
+      [2.12, 'Alpino Chipinque', 'Frontenis 2026'],
+      [6.12, 'Video de producto', 'Demo reel'],
+      [7.92, 'Alpino Chipinque', 'Frontenis 2026'],
+      [11.21, 'Reel para restaurante', 'Comida para redes'],
+      [13.21, 'Reel de estilo de vida', 'Demo reel']
+    ]
+  };
+  var hero = document.querySelector('.hero');
+  var fondo = hero && hero.querySelector('.hero__video');
+  var credito = hero && hero.querySelector('.visor__credito');
+  // Celular o tablet en vertical usa el video vertical; pantallas horizontales, el horizontal
+  var vertical = window.matchMedia('(orientation: portrait)');
+  function version() { return vertical.matches ? 'movil' : 'escritorio'; }
+  var toma = -1;
+  function mostrarCredito(i) {
+    var c = CREDITOS[version()][i];
+    if (!credito || !c || i === toma) return;
+    toma = i;
+    var b = document.createElement('b');
+    b.textContent = c[1];
+    credito.textContent = '';
+    credito.appendChild(b);
+    credito.appendChild(document.createTextNode(' ' + c[2]));
+    if (credito.animate && !reduceMotion) credito.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
   }
-  if (monitor && heroImg) {
-    if (heroImg.complete && heroImg.naturalWidth) graduar();
-    else { heroImg.addEventListener('load', graduar, { once: true }); heroImg.addEventListener('error', function () { monitor.classList.add('is-graded'); }, { once: true }); }
+  if (hero) mostrarCredito(0);
+
+  // Sin video si la persona pidió menos movimiento, ahorro de datos o tiene conexión lenta: se queda la foto
+  var red = navigator.connection || {};
+  var sinVideo = reduceMotion || red.saveData || /2g|3g/.test(red.effectiveType || '');
+  var portadaVisible = true;
+  var cargado = false;
+  function reproducirFondo() {
+    if (!cargado || !portadaVisible) return;
+    var p = fondo.play();
+    if (p && p.catch) p.catch(function () {});  // modo de bajo consumo u otro bloqueo: queda la foto
+  }
+  function cargarFondo() {
+    var src = fondo.getAttribute('data-' + version());
+    if (fondo.getAttribute('src') === src) return;
+    fondo.classList.remove('is-on');
+    toma = -1;
+    mostrarCredito(0);
+    fondo.src = src;
+    cargado = true;
+    reproducirFondo();
+  }
+  if (fondo && !sinVideo) {
+    fondo.addEventListener('playing', function () { fondo.classList.add('is-on'); });
+    fondo.addEventListener('timeupdate', function () {
+      var lista = CREDITOS[version()], i = lista.length - 1;
+      while (i > 0 && fondo.currentTime < lista[i][0]) i--;
+      mostrarCredito(i);
+    });
+    // El video baja cuando la página ya cargó y está en calma. La foto de portada es su primer cuadro,
+    // así que la espera no se nota y la carga inicial queda libre.
+    var arrancar = function () {
+      if (window.requestIdleCallback) window.requestIdleCallback(cargarFondo, { timeout: 1200 });
+      else setTimeout(cargarFondo, 300);
+    };
+    if (document.readyState === 'complete') arrancar();
+    else window.addEventListener('load', arrancar, { once: true });
+  }
+  if (hero && vertical.addEventListener) {
+    vertical.addEventListener('change', function () {
+      if (cargado) cargarFondo();
+      else { toma = -1; mostrarCredito(0); }
+    });
   }
 
-  // El código de tiempo del monitor corre solo con CSS (ver .tc en main.css).
-  // Las animaciones que no están a la vista se pausan para no gastar recursos al hacer scroll.
+  // El código de tiempo del visor corre solo con CSS (ver .tc en main.css).
+  // Lo que no está a la vista se pausa para no gastar batería ni recursos al hacer scroll.
   if ('IntersectionObserver' in window) {
     var pausa = new IntersectionObserver(function (en) {
-      en.forEach(function (e) { e.target.classList.toggle('is-paused', !e.isIntersecting); });
+      en.forEach(function (e) {
+        e.target.classList.toggle('is-paused', !e.isIntersecting);
+        if (e.target === hero && fondo) {
+          portadaVisible = e.isIntersecting;
+          if (portadaVisible) reproducirFondo(); else fondo.pause();
+        }
+      });
     });
-    document.querySelectorAll('.monitor, .qf__cupo').forEach(function (el) { pausa.observe(el); });
+    document.querySelectorAll('.hero, .qf__cupo').forEach(function (el) { pausa.observe(el); });
+
+    // El botón flotante de WhatsApp aparece cuando los botones de la portada ya no se ven
+    var flotante = document.querySelector('.wa-float');
+    var accionesHero = document.querySelector('.hero__actions');
+    if (flotante && accionesHero) {
+      new IntersectionObserver(function (en) { flotante.classList.toggle('is-oculto', en[0].isIntersecting); }).observe(accionesHero);
+    }
+  } else {
+    var f = document.querySelector('.wa-float');
+    if (f) f.classList.remove('is-oculto');
   }
 
   /* ---------- Comparador LOG / final ---------- */
@@ -236,13 +321,14 @@
     });
   }
 
-  /* ---------- Demo reel a pantalla completa (botón del monitor) ---------- */
+  /* ---------- Demo reel a pantalla completa (botón de la portada) ---------- */
   var player = document.getElementById('player');
   if (player && typeof player.showModal === 'function') {
     var pv = null;
     document.querySelectorAll('[data-reel]').forEach(function (b) {
       b.addEventListener('click', function () {
         clips.forEach(function (otro) { var ov = otro.querySelector('video'); if (ov && !ov.paused) ov.pause(); });
+        if (fondo) fondo.pause();  // el video de fondo descansa mientras se ve el reel con sonido
         if (!pv) {
           pv = document.createElement('video');
           pv.className = 'player__video';
@@ -258,7 +344,10 @@
     });
     player.querySelector('.player__close').addEventListener('click', function () { player.close(); });
     player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
-    player.addEventListener('close', function () { if (pv) { pv.pause(); pv.removeAttribute('src'); pv.load(); } });
+    player.addEventListener('close', function () {
+      if (pv) { pv.pause(); pv.removeAttribute('src'); pv.load(); }
+      if (fondo) reproducirFondo();
+    });
   }
 
   /* ---------- Calculadora: precio de referencia al instante ---------- */

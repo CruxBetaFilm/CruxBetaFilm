@@ -19,7 +19,8 @@ index.html              Página completa (textos, paquetes, preguntas)
 assets/css/main.css     Estilos y paleta de marca
 assets/js/main.js       Interacciones, WhatsApp y píxel de Meta
 assets/fonts/           Archivo (variable, licencia OFL)
-assets/img/hero/        Foto principal y comparador LOG / final
+assets/img/hero/        Fotos del comparador LOG / final
+assets/video/portada/   Video de fondo de la portada (horizontal y vertical) y su primer cuadro
 assets/img/trabajo/     Portafolio optimizado en WebP (640 px y 1600 px)
 assets/brand/           Favicon, íconos e imagen para compartir en redes
 marca/                  Logos en SVG y PNG para cualquier uso
@@ -36,7 +37,15 @@ img/producto/           Fotos originales (la página ya no las carga)
 
 **WhatsApp.** El número está en `assets/js/main.js` (`whatsapp`) y en los `href` de `index.html`. Cada botón lleva su mensaje en `data-wa`.
 
-**Reel principal.** El botón del monitor (`data-reel`) y el reel destacado de la sección de video usan `assets/video/demo-reel.mp4`. Si cambias el reel, actualiza la duración en el botón (“Ver reel · 15 s”) y en la ficha de créditos (Formato).
+**Video de portada.** La portada lleva un video de fondo a pantalla completa, sin sonido y en bucle, con tomas de varios proyectos que se funden una con otra. Hay dos versiones en `assets/video/portada/`: `portada-escritorio.mp4` (1920×1080, para pantallas horizontales) y `portada-movil.mp4` (720×1280, para celulares y tablets en vertical; sus tomas tienen al sujeto en la mitad de arriba porque el texto cubre la de abajo). Cada una tiene su foto `.webp`, que es el primer cuadro del video: se ve mientras el video carga y se queda fija si la persona pidió menos movimiento, activó el ahorro de datos o tiene conexión lenta. El video empieza a bajar cuando la página ya cargó, se pausa cuando la portada sale de la pantalla y mientras se ve el reel con sonido.
+
+En la esquina del visor aparece el proyecto que se está viendo. Los segundos en que cambia cada toma y sus nombres están en la lista `CREDITOS` de `main.js`; si cambias los videos, actualízala. Solo se nombra a clientes que se pueden mencionar.
+
+Para rehacer los videos: tomas de 2 a 5 segundos, unidas con fundidos de medio segundo, el final fundido con el inicio para que el bucle no se note, 24 cuadros por segundo, sin audio, H.264 con `-movflags +faststart`. Las tomas grabadas a 60 cuadros se ponen en cámara lenta a 24 (`setpts=2.4975*PTS`). Peso de referencia: 5 MB el horizontal y 2 MB el vertical. Después, exporta el primer cuadro como `.webp` con el mismo nombre.
+
+El botón flotante de WhatsApp se oculta mientras se ven los botones de la portada, para no tapar el video ni el texto, y aparece al bajar.
+
+**Reel principal.** El botón “Ver reel” de la portada (`data-reel`) y el reel destacado de la sección de video usan `assets/video/demo-reel.mp4`. Si cambias el reel, actualiza la duración en el botón (“Ver reel · 15 s”) y en la ficha de créditos (Formato).
 
 **Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar.
 
@@ -56,9 +65,10 @@ Usa 960 de ancho para videos horizontales y 720 para el reel destacado.
 
 La página está pensada para verse fluida en pantallas de 120 Hz. Para no perderlo al editar:
 
-- Anima solo `transform` y `opacity`. La transición LOG a color del monitor y el comparador se mueven con `transform`; el código de tiempo del monitor es una tira de números en CSS, sin JavaScript.
+- Anima solo `transform` y `opacity`. El comparador se mueve con `transform`; el código de tiempo del visor de la portada es una tira de números en CSS, sin JavaScript; el fondo del encabezado aparece cambiando solo su opacidad.
+- No pongas capas con desenfoque ni sombras que cambien encima del video de portada: se redibujarían en cada cuadro.
 - No uses `backdrop-filter` (desenfoque) en el encabezado fijo: obliga a redibujar en cada cuadro del scroll.
-- Las animaciones del monitor y del punto rojo se pausan solas cuando no están a la vista (clase `is-paused`).
+- El video de portada, el código de tiempo y el punto rojo se pausan solos cuando no están a la vista (clase `is-paused`).
 - Si cambias `main.css` o `main.js`, sube el número `?v=` con el que los carga `index.html`, para que nadie vea la versión anterior guardada en caché.
 
 ## Marca
