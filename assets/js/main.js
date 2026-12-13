@@ -69,7 +69,7 @@
       [2.12, 'Alpino Chipinque', 'Frontenis 2026'],
       [6.12, 'Saison Collection', 'Colección navideña'],
       [8.25, 'Alpino Chipinque', 'Frontenis 2026'],
-      [11.54, 'Video corporativo', 'Iluminación industrial'],
+      [11.54, 'EnerLeds', 'Video corporativo'],
       [14.54, 'Saison Collection', 'Comercial navideño']
     ]
   };

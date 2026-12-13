@@ -55,7 +55,9 @@ El botón flotante de WhatsApp se oculta mientras se ven los botones de la porta
 
 **Reel principal.** El botón “Ver reel” de la portada (`data-reel`) y el reel destacado de la sección de video usan `assets/video/demo-reel.mp4`. Si cambias el reel, actualiza la duración en el botón (“Ver reel · 15 s”) y en la ficha de créditos (Formato).
 
-**Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar. Clientes que se nombran: La Pastelería de Gerónimo, Cornalina, Saison Collection y Alpino Chipinque; los demás se describen por su giro (por ejemplo, "marca de quesos" o "marca de seguridad industrial").
+**Videos.** Cada video lleva el cliente como título cuando se puede nombrar, una descripción corta y una ficha con formato y duración (`clip__meta`). La última tarjeta de la fila de reels es para cotizar. Clientes que se nombran: Saison Collection, Cornalina, La Pastelería de Gerónimo, Club Alpino Chipinque, FONIC, FMX Pelota Vasca, EnerSafety y EnerLeds (los mismos de la franja de logos); los demás se describen por su giro (por ejemplo, "marca de quesos").
+
+**Logos de clientes.** La franja "Marcas que ya confían en nosotros" usa los logos en blanco de `assets/img/clientes/`, recortados sin espacio sobrante y sin eslogan cuando a ese tamaño no se lee. Cada `<img>` lleva en `style="--h:…"` su alto en computadora: todos ocupan una superficie parecida y se ajusta un poco según qué tan pesado se ve cada logo. En celular y tablet se reducen solos. Para agregar uno, expórtalo en blanco con fondo transparente, a unas dos veces su alto en pantalla.
 
 Para subir un video nuevo desde el archivo maestro (vertical 4K): versión web de 720×1280 con audio, un avance de 4 s y su foto.
 

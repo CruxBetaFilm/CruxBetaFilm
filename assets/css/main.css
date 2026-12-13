@@ -219,10 +219,18 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Clientes ---------- */
 .clients { border-block: 1px solid var(--linea); }
-.clients__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding-block: 26px; }
-.clients__title { font-family: var(--texto); font-stretch: 100%; font-size: .9375rem; font-weight: 500; color: var(--gris); letter-spacing: 0; }
-.clients__list { display: flex; flex-wrap: wrap; gap: 10px 36px; }
-.clients__list li { font-family: var(--display); font-stretch: 125%; font-weight: 600; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); color: var(--blanco); }
+.clients__inner { display: grid; justify-items: center; gap: 24px; padding-block: 30px 34px; }
+.clients__title { font-family: var(--texto); font-stretch: 100%; font-size: .9375rem; font-weight: 500; color: var(--gris); letter-spacing: 0; text-align: center; }
+/* Cada logo trae en --h su alto en computadora: todos ocupan una superficie parecida, así los anchos no dominan a los altos */
+/* En celular: tres por fila y los dos logos anchos juntos al final */
+.clients__list { --escala: .72; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; gap: 24px 12px; width: 100%; }
+.clients__list li { grid-column: span 2; justify-self: center; }
+.clients__list li:nth-last-child(-n+2) { grid-column: span 3; }
+.clients__list img { display: block; width: auto; height: calc(var(--h) * var(--escala) * 1px); opacity: .82; }
+@media (min-width: 600px) {
+  .clients__list { --escala: .84; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 44px; }
+}
+@media (min-width: 1200px) { .clients__list { --escala: 1; justify-content: space-between; gap: 26px 24px; } }
 
 /* ---------- Diferencia ---------- */
 .diff__inner { display: grid; gap: 44px; align-items: start; }
