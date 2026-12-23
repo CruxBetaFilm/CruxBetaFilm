@@ -772,7 +772,7 @@
           var sugerido = reels >= 3 ? planPara(reels) : null;
           if (sugerido) tip = 'Si son ' + reels + ' reels al mes, te conviene el plan ' + sugerido[1] + ': ' + sugerido[0] + ' reels y ' + sugerido[2] + ' fotos por ' + dinero(sugerido[3]) + ' al mes.';
         }
-        if ('foto' in piezas) { total += piezas.foto; lineas.push(['Sesión de fotografía (hasta 15 fotos)', dinero(piezas.foto)]); }
+        if ('foto' in piezas) { total += piezas.foto; lineas.push(['Sesión de fotografía (hasta 30 fotos)', dinero(piezas.foto)]); }
       }
       if ('marca' in piezas) { total += piezas.marca; lineas.push(['Video de marca o corporativo', dinero(piezas.marca)]); }
       if ('spot' in piezas) { total += piezas.spot; lineas.push(['Spot comercial', dinero(piezas.spot)]); }
