@@ -118,7 +118,11 @@ button { font: inherit; color: inherit; }
 .top__nav a { text-decoration: none; color: var(--gris); font-weight: 500; }
 .top__nav a:hover { color: var(--blanco); }
 @media (min-width: 900px) { .top__nav { display: flex; } }
-@media (max-width: 380px) { .top .btn--small { padding: 0 12px; } }
+.top__acciones { display: flex; gap: 8px; flex: none; }
+/* Ver precios: botón de contorno, claro sobre el video y sobre el negro del encabezado; el rojo sigue siendo solo para Cotizar */
+.top .btn--ghost { border-color: rgba(242, 242, 242, .72); background: rgba(0, 0, 0, .28); }
+.top .btn--ghost:hover { border-color: var(--blanco); background: rgba(0, 0, 0, .55); }
+@media (max-width: 380px) { .top__inner { gap: 12px; } .top .btn--small { padding: 0 12px; } }
 
 /* ---------- Portada: video de fondo a pantalla completa ---------- */
 /* La pantalla entera es el visor de la cámara. El video corre detrás del texto;
@@ -387,6 +391,7 @@ button { font: inherit; color: inherit; }
 .starter__text { margin-top: 12px; color: var(--gris); }
 .starter__text strong { color: var(--blanco); font-weight: 650; }
 .starter .btn { margin-top: 20px; width: 100%; }
+@media (max-width: 519px) { .starter .btn { white-space: normal; text-align: center; padding-block: 12px; line-height: 1.25; } }
 .custom { margin-top: 40px; display: grid; gap: 20px; align-items: center; padding: 28px 24px; border-radius: 8px; border: 1px solid #3a3a3a; background: var(--negro); }
 @media (min-width: 900px) { .custom { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; padding: 32px 36px; } }
 .custom__title { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); line-height: 1.15; }
@@ -483,6 +488,7 @@ button { font: inherit; color: inherit; }
 .field input::placeholder { color: #6f6f6b; }
 .field input:focus { outline: none; border-color: var(--blanco); }
 .qf__submit { width: 100%; }
+@media (max-width: 380px) { .qf__submit { padding-inline: 14px; } }
 .qf__hint { min-height: 1.4em; color: var(--gris); font-size: .9375rem; }
 .qf__hint a { color: var(--blanco); }
 

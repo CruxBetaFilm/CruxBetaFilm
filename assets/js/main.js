@@ -37,8 +37,10 @@
   actualizarWa();
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-wa]');
-    if (!a) return;
-    track('Contact', { content_name: a.getAttribute('data-track') || 'whatsapp' });
+    if (a) { track('Contact', { content_name: a.getAttribute('data-track') || 'whatsapp' }); return; }
+    // Botones "Ver precios": cuánta gente va a los paquetes y desde dónde (encabezado o portada)
+    var ver = e.target.closest('[data-ver]');
+    if (ver) track('ViewContent', { content_name: 'paquetes-' + ver.getAttribute('data-ver') });
   });
 
   /* ---------- Encabezado ---------- */

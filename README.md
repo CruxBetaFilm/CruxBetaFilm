@@ -16,6 +16,7 @@ El dominio está registrado en Cloudflare y pasa por su proxy (nube naranja), qu
 
 ```
 index.html              Página completa (textos, paquetes, preguntas)
+favicon.ico             Ícono para pestañas y para los resultados de Google
 assets/css/main.css     Estilos y paleta de marca
 assets/js/main.js       Interacciones, WhatsApp y píxel de Meta
 assets/fonts/           Archivo (variable, licencia OFL)
@@ -92,6 +93,6 @@ La página está pensada para verse fluida en pantallas de 120 Hz. Para no perde
 
 ## Marca
 
-- **Logo:** el apilado CRUX / &BETA / FILM, en blanco sobre fondo oscuro. Archivos completos en `marca/png/logo-crux-beta-film-blanco.png` y `-negro.png`; el sitio usa `assets/brand/logo-blanco-144.webp` (encabezado, 46 px de alto) y `logo-blanco-288.webp` (pie, 88 px). El favicon, los íconos y la imagen para compartir (`og-imagen.jpg`) salen del mismo logo sobre negro. Los demás archivos de `marca/` (ojo con cuadros de película) son de la identidad anterior y ya no se usan en el sitio.
+- **Logo:** el apilado CRUX / &BETA / FILM, en blanco sobre fondo oscuro. Archivos completos en `marca/png/logo-crux-beta-film-blanco.png` y `-negro.png`; el sitio usa `assets/brand/logo-blanco-144.webp` (encabezado, 46 px de alto) y `logo-blanco-288.webp` (pie, 88 px). El favicon (`favicon.ico` en la raíz y `assets/brand/favicon-192.png`), los íconos y la imagen para compartir (`og-imagen.jpg`) salen del mismo logo sobre negro; en los íconos el logo ocupa como máximo el 80 % del ancho, porque Google los muestra recortados en círculo. Google tarda de días a semanas en cambiar el ícono de sus resultados; se acelera pidiendo la indexación de la página de inicio en Search Console. Los demás archivos de `marca/` (ojo con cuadros de película) son de la identidad anterior y ya no se usan en el sitio.
 - **Colores:** negro sala `#000000`, grafito `#141414`, gris LOG `#9A9A94`, blanco pantalla `#F2F2F2` y rojo REC `#E5251C`. El rojo se usa solo en botones y avisos de cupo.
 - **Tipografía:** Archivo. Titulares en ancho expandido (125) y peso 700. Texto en ancho normal y peso 400.
