@@ -22,8 +22,8 @@ assets/fonts/           Archivo (variable, licencia OFL)
 assets/img/hero/        Fotos del comparador LOG / final
 assets/video/portada/   Video de fondo de la portada (horizontal y vertical) y su primer cuadro
 assets/img/trabajo/     Portafolio optimizado en WebP (640 px y 1600 px)
-assets/brand/           Favicon, íconos e imagen para compartir en redes
-marca/                  Logos en SVG y PNG para cualquier uso
+assets/brand/           Logo del sitio, favicon, íconos e imagen para compartir en redes
+marca/                  Logos en PNG y SVG para cualquier uso (el vigente: marca/png/logo-crux-beta-film-*.png)
 img/producto/           Fotos originales (la página ya no las carga)
 ```
 
@@ -92,5 +92,6 @@ La página está pensada para verse fluida en pantallas de 120 Hz. Para no perde
 
 ## Marca
 
+- **Logo:** el apilado CRUX / &BETA / FILM, en blanco sobre fondo oscuro. Archivos completos en `marca/png/logo-crux-beta-film-blanco.png` y `-negro.png`; el sitio usa `assets/brand/logo-blanco-144.webp` (encabezado, 46 px de alto) y `logo-blanco-288.webp` (pie, 88 px). El favicon, los íconos y la imagen para compartir (`og-imagen.jpg`) salen del mismo logo sobre negro. Los demás archivos de `marca/` (ojo con cuadros de película) son de la identidad anterior y ya no se usan en el sitio.
 - **Colores:** negro sala `#000000`, grafito `#141414`, gris LOG `#9A9A94`, blanco pantalla `#F2F2F2` y rojo REC `#E5251C`. El rojo se usa solo en botones y avisos de cupo.
 - **Tipografía:** Archivo. Titulares en ancho expandido (125) y peso 700. Texto en ancho normal y peso 400.

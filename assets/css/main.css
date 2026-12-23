@@ -113,12 +113,12 @@ button { font: inherit; color: inherit; }
 .js .top:not(.is-scrolled) .top__nav a:hover { color: var(--blanco); }
 .top__inner { display: flex; align-items: center; gap: 24px; min-height: var(--top-h); }
 .top__logo { display: block; flex: none; margin-right: auto; }
-.top__logo img { width: clamp(190px, 46vw, 250px); height: auto; }
+.top__logo img { width: auto; height: 46px; }
 .top__nav { display: none; gap: 28px; }
 .top__nav a { text-decoration: none; color: var(--gris); font-weight: 500; }
 .top__nav a:hover { color: var(--blanco); }
 @media (min-width: 900px) { .top__nav { display: flex; } }
-@media (max-width: 380px) { .top__logo img { width: 168px; } .top .btn--small { padding: 0 12px; } }
+@media (max-width: 380px) { .top .btn--small { padding: 0 12px; } }
 
 /* ---------- Portada: video de fondo a pantalla completa ---------- */
 /* La pantalla entera es el visor de la cámara. El video corre detrás del texto;
@@ -415,10 +415,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Confianza ---------- */
 .trust { background: var(--grafito-velo); }
 .trust__inner { display: grid; gap: 48px; }
-.guarantee { display: grid; gap: 22px; align-items: start; }
-.guarantee__mark { width: 72px; height: 72px; }
 .guarantee .lead { margin-top: 14px; }
-@media (min-width: 720px) { .guarantee { grid-template-columns: 96px minmax(0, 1fr); } .guarantee__mark { width: 96px; height: 96px; } }
 .quotes { display: grid; gap: 16px; }
 @media (min-width: 820px) { .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 .quote { margin: 0; padding: 26px 24px; border: 1px solid var(--linea); border-radius: 8px; background: var(--negro); }
@@ -492,7 +489,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Pie ---------- */
 .foot { border-top: 1px solid var(--linea); padding-block: 56px 96px; }
 .foot__inner { display: grid; gap: 16px; }
-.foot__logo { width: 230px; }
+.foot__logo { width: auto; height: 88px; }
 .foot__tag { color: var(--gris); }
 .foot__links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 8px; }
 .foot__links a { color: var(--blanco); }
